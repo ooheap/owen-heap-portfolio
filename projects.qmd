@@ -9,6 +9,13 @@ page-layout: full
 <div class="card-grid">
 
   <div class="proj-card">
+    <span class="proj-tag">Python · geopandas · scikit-learn · Forecasting</span>
+    <h3>Can Winter Predict Fire Season?</h3>
+    <p>35 years of Western wildfire: burned area has doubled and the season starts two weeks earlier. But snowpack barely predicts a bad year, and a true out-of-sample test on 2026 shows why.</p>
+    <a href="posts/western-wildfires.html">View project →</a>
+  </div>
+
+  <div class="proj-card">
     <span class="proj-tag">Python · Streamlit · MLB API</span>
     <h3>MLB Strikeout Predictor</h3>
     <p>Predicts pitcher strikeout totals using live MLB Stats API data. Select any 2026 starter and an opponent to get a projected K count.</p>

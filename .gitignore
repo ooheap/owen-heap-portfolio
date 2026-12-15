@@ -8,3 +8,6 @@
 *.Rproj
 
 **/*.quarto_ipynb
+
+# Secrets
+.env
