@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-12-15">
+<meta name="description" content="35 years of wildfire in the American West: the burned area has doubled, the season starts earlier, and the snowpack tells you much less about summer than you’d expect. Then a real test: forecasting 2026 before it happened.">
+
+<title>Can Winter Predict Fire Season? – Owen Heap</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../assets/img/favicon.ico" rel="icon">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-08c04d4f48c264c66ae5ae8726f9d5a1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../custom.scss">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Owen Heap</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../projects.html"> 
+<span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../resume.html"> 
+<span class="menu-text">Resume</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/ooheap"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/owen-heap/"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
+  <li><a href="#a-sense-of-scale" id="toc-a-sense-of-scale" class="nav-link" data-scroll-target="#a-sense-of-scale">A sense of scale</a></li>
+  <li><a href="#the-west-burns-more-than-twice-as-much-as-it-used-to" id="toc-the-west-burns-more-than-twice-as-much-as-it-used-to" class="nav-link" data-scroll-target="#the-west-burns-more-than-twice-as-much-as-it-used-to">1. The West burns more than twice as much as it used to</a></li>
+  <li><a href="#the-season-starts-earlier-but-ends-about-the-same-time" id="toc-the-season-starts-earlier-but-ends-about-the-same-time" class="nav-link" data-scroll-target="#the-season-starts-earlier-but-ends-about-the-same-time">2. The season starts earlier, but ends about the same time</a></li>
+  <li><a href="#where-it-burns" id="toc-where-it-burns" class="nav-link" data-scroll-target="#where-it-burns">3. Where it burns</a></li>
+  <li><a href="#what-drives-a-bad-year" id="toc-what-drives-a-bad-year" class="nav-link" data-scroll-target="#what-drives-a-bad-year">4. What drives a bad year?</a></li>
+  <li><a href="#could-you-forecast-it" id="toc-could-you-forecast-it" class="nav-link" data-scroll-target="#could-you-forecast-it">5. Could you forecast it?</a></li>
+  <li><a href="#the-real-test-2026" id="toc-the-real-test-2026" class="nav-link" data-scroll-target="#the-real-test-2026">6. The real test: 2026</a></li>
+  <li><a href="#takeaways" id="toc-takeaways" class="nav-link" data-scroll-target="#takeaways">Takeaways</a></li>
+  <li><a href="#limitations-next-steps" id="toc-limitations-next-steps" class="nav-link" data-scroll-target="#limitations-next-steps">Limitations &amp; next steps</a></li>
+  <li><a href="#how-it-works" id="toc-how-it-works" class="nav-link" data-scroll-target="#how-it-works">How It Works</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Can Winter Predict Fire Season?</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">Python</div>
+    <div class="quarto-category">geopandas</div>
+    <div class="quarto-category">scikit-learn</div>
+    <div class="quarto-category">Forecasting</div>
+    <div class="quarto-category">Geospatial</div>
+    <div class="quarto-category">Climate</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    35 years of wildfire in the American West: the burned area has doubled, the season starts earlier, and the snowpack tells you much less about summer than you’d expect. Then a real test: forecasting 2026 before it happened.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 15, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="overview" class="level2">
+<h2 class="anchored" data-anchor-id="overview">Overview</h2>
+<p>Every spring, the same question comes up across the West: <em>the snowpack is low, so is this going to be a bad fire year?</em> It sounds reasonable. Less snow means drier forests earlier in the summer.</p>
+<p>I wanted to test that idea with data. I combined:</p>
+<ul>
+<li><strong>Fire outlines</strong> for every fire over 1,000 acres in the 11 Western states, 1992–2026 (National Interagency Fire Center)</li>
+<li><strong>April 1 snowpack</strong> from about 600 mountain snow-monitoring stations (USDA SNOTEL)</li>
+<li><strong>Monthly temperature, precipitation and drought</strong> by state (NOAA)</li>
+</ul>
+<p>The result is a table of 385 state-seasons (11 states × 35 years). I used it to answer four questions:</p>
+<ol type="1">
+<li>Is the West burning more than it used to?</li>
+<li>Is the fire season getting longer?</li>
+<li>What actually drives a bad year: winter snow or summer heat?</li>
+<li>Could you have predicted 2026’s fire season back in the spring?</li>
+</ol>
+<hr>
+</section>
+<section id="a-sense-of-scale" class="level2">
+<h2 class="anchored" data-anchor-id="a-sense-of-scale">A sense of scale</h2>
+<p><img src="../assets/wildfire/fig1_hook_2020.png" class="img-fluid"></p>
+<p>In 2020, fires over 1,000 acres burned <strong>9.0 million acres</strong> across the West. That’s about 14,000 square miles, more than the entire state of Maryland, in one season. It’s the worst year in this dataset. Nine of the top ten years have come since 2005.</p>
+<hr>
+</section>
+<section id="the-west-burns-more-than-twice-as-much-as-it-used-to" class="level2">
+<h2 class="anchored" data-anchor-id="the-west-burns-more-than-twice-as-much-as-it-used-to">1. The West burns more than twice as much as it used to</h2>
+<p><img src="../assets/wildfire/fig2_acres_trend.png" class="img-fluid"></p>
+<p>Fire years swing a lot. 2019 burned 1.4 million acres and 2020 burned 9.0 million. But the averages tell a clear story:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Period</th>
+<th>Average acres burned per year</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1992–2004</td>
+<td>1.9 million</td>
+</tr>
+<tr class="even">
+<td>2005–2014</td>
+<td>3.5 million</td>
+</tr>
+<tr class="odd">
+<td>2015–2026</td>
+<td>4.3 million</td>
+</tr>
+</tbody>
+</table>
+<p>A log-linear trend fit puts the increase at roughly <strong>4% per year</strong> (p = 0.002), which compounds to about a doubling every 18 years.</p>
+<hr>
+</section>
+<section id="the-season-starts-earlier-but-ends-about-the-same-time" class="level2">
+<h2 class="anchored" data-anchor-id="the-season-starts-earlier-but-ends-about-the-same-time">2. The season starts earlier, but ends about the same time</h2>
+<p><img src="../assets/wildfire/fig3_season_window.png" class="img-fluid"></p>
+<p>For each year, I took the discovery dates of every large fire and found when the first 10% and the last 10% started. The span between them is the core fire season.</p>
+<ul>
+<li><strong>Start:</strong> in 1992–2004, the season’s first tenth of large fires had started by about <strong>June 9</strong>. Since 2015, that date has moved to about <strong>May 27</strong>, roughly two weeks earlier.</li>
+<li><strong>End:</strong> the late edge hasn’t moved. It stays around the start of September.</li>
+</ul>
+<p>So “the fire season is getting longer” is half right. It’s getting longer <em>at the front</em>. This trend is weaker than the acreage trend (the early-start shift is borderline significant, p ≈ 0.05), so I’d call it a pattern worth watching rather than a settled result.</p>
+<hr>
+</section>
+<section id="where-it-burns" class="level2">
+<h2 class="anchored" data-anchor-id="where-it-burns">3. Where it burns</h2>
+<p><img src="../assets/wildfire/fig4_map_by_period.png" class="img-fluid"></p>
+<p>The map shows every large fire outline since 1992, with newer fires in darker shades drawn on top. Two kinds of fire country stand out:</p>
+<ul>
+<li><strong>Forested mountains</strong>: the Sierra Nevada, the Cascades, central Idaho and Arizona’s Mogollon Rim. Recent fires (darkest) dominate here.</li>
+<li><strong>Sagebrush rangeland</strong>: northern Nevada, southern Idaho and eastern Oregon. These fires are huge, fast and mostly grass-driven, and many of them are older.</li>
+</ul>
+<p><img src="../assets/wildfire/fig4b_states.png" class="img-fluid"></p>
+<p>The increase isn’t uniform. In absolute terms, <strong>Oregon, Washington and California</strong> account for most of it; each now burns two to three and a half times as much of its land per year as it did before 2009. <strong>Nevada</strong> is the exception: it burns <em>less</em> than it used to. Idaho has been high the whole time. Over the full record it burns about 1% of the state in an average year, the most of any Western state.</p>
+<hr>
+</section>
+<section id="what-drives-a-bad-year" class="level2">
+<h2 class="anchored" data-anchor-id="what-drives-a-bad-year">4. What drives a bad year?</h2>
+<p>To compare states fairly, I measured each state-season against that state’s own typical year. “10×” means ten times the acres that state usually burns.</p>
+<p><img src="../assets/wildfire/fig5_drivers.png" class="img-fluid"></p>
+<p>This was the surprise. <strong>Winter snowpack barely matters on its own</strong> (correlation −0.16). Low-snow years lean slightly worse, but plenty of low-snow years were quiet and plenty of big-snow years burned hard.</p>
+<p><strong>Summer heat matters a lot</strong> (correlation 0.61). Summers 2–4 °F hotter than normal are when states have their 5–20× years. Heat dries out fuel regardless of how much snow fell in March.</p>
+<hr>
+</section>
+<section id="could-you-forecast-it" class="level2">
+<h2 class="anchored" data-anchor-id="could-you-forecast-it">5. Could you forecast it?</h2>
+<p>I built three models that predict each state’s (log-scale) acres burned. Each was tested with <strong>leave-one-year-out cross-validation</strong>: to score 2012, for example, the model is trained on every year <em>except</em> 2012 and then asked to predict 2012.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>What it knows</th>
+<th>R² (cross-validated)</th>
+<th>Big years caught*</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Baseline</td>
+<td>Each state’s typical year + the long-run trend</td>
+<td>0.20</td>
+<td>43%</td>
+</tr>
+<tr class="even">
+<td>Spring forecast</td>
+<td>+ April snowpack, spring heat, winter precipitation, May drought index, last year’s fires</td>
+<td>0.19</td>
+<td>43%</td>
+</tr>
+<tr class="odd">
+<td>Hindsight</td>
+<td>+ the summer’s actual temperatures</td>
+<td>0.40</td>
+<td>59%</td>
+</tr>
+</tbody>
+</table>
+<p><small>*Share of each state’s top-third years that the model also ranked in its top third.</small></p>
+<p><img src="../assets/wildfire/fig6_skill.png" class="img-fluid"></p>
+<p><strong>The spring forecast doesn’t beat the baseline.</strong> Everything you know by June 1 adds no skill beyond “a typical year for this state, adjusted for the trend.” Knowing the summer’s heat doubles the explained variation, but you can’t know that in May. Even then, 60% of the variation is left unexplained. That’s the part driven by lightning, human ignitions and where fires happen to start.</p>
+<p>The models are ridge regressions with a separate baseline for each state. With only 35 seasons, a flexible model would mostly memorize noise, so I kept it simple on purpose.</p>
+<hr>
+</section>
+<section id="the-real-test-2026" class="level2">
+<h2 class="anchored" data-anchor-id="the-real-test-2026">6. The real test: 2026</h2>
+<p>The cross-validation above still trains on data from <em>after</em> the years it predicts. For an honest test, I trained on <strong>1993–2025 only</strong> and predicted 2026, a season the model never saw.</p>
+<p>2026 looked like a setup for disaster:</p>
+<ul>
+<li>The <strong>lowest Western snowpack in the 35-year record</strong>: 31% of normal (the previous low was 46%, in 2015)</li>
+<li>The <strong>hottest spring</strong> on record in this data, about 4.9 °F above normal</li>
+<li>The <strong>second-hottest summer</strong></li>
+</ul>
+<p><img src="../assets/wildfire/fig7_2026_reveal.png" class="img-fluid"></p>
+<p>The spring model forecast <strong>8.2 million acres</strong>, which would have been the second-worst year on record. What actually burned was <strong>5.7 million</strong>: a bad year (7th of 35), but not a historic one.</p>
+<ul>
+<li><strong>Got right:</strong> Colorado and Utah burned about 9–10× their normal year, close to the forecast.</li>
+<li><strong>Undercalled:</strong> Oregon and Washington burned 6.5–6.7× normal, far more than predicted.</li>
+<li><strong>Overcalled:</strong> California and Arizona, forecast for 4–5× normal, came in at <em>half</em> their normal.</li>
+</ul>
+<p>Even the hindsight model, which was given 2026’s actual summer heat, predicted 8.2 million acres. Climate set the stage, but it didn’t decide which states burned.</p>
+<hr>
+</section>
+<section id="takeaways" class="level2">
+<h2 class="anchored" data-anchor-id="takeaways">Takeaways</h2>
+<ul>
+<li><strong>The trend is the most reliable forecast.</strong> The West burns about twice what it did 30 years ago, and that trend predicts as well as any spring conditions do.</li>
+<li><strong>Snowpack is a weak signal on its own.</strong> A low-snow winter raises the odds a little; a hot summer raises them a lot.</li>
+<li><strong>Big fire years are partly luck.</strong> Even with perfect knowledge of summer temperatures, most of the year-to-year variation is unexplained, because ignitions and wind events aren’t in climate data.</li>
+</ul>
+</section>
+<section id="limitations-next-steps" class="level2">
+<h2 class="anchored" data-anchor-id="limitations-next-steps">Limitations &amp; next steps</h2>
+<ul>
+<li><strong>Data consistency.</strong> Fire outlines come from two NIFC sources (perimeter history through 2024 and WFIGS since 2020). Overlapping outlines are merged before measuring area, so nothing is counted twice, but record-keeping in the 1990s was less complete. Some of the early-year increase could come from better reporting.</li>
+<li><strong>Season timing</strong> comes from the InFORM occurrence records, which under-represent non-federal fires before the mid-2000s.</li>
+<li><strong>Snowpack in Arizona and New Mexico</strong> rests on only 4–16 stations per state, so those values are noisy.</li>
+<li><strong>Next:</strong> add fuel moisture and previous-year grass growth (could they explain California’s quiet 2026?), try a model at a finer grid resolution, and test seasonal temperature <em>outlooks</em> in place of actual summer temperatures.</li>
+</ul>
+<hr>
+</section>
+<section id="how-it-works" class="level2">
+<h2 class="anchored" data-anchor-id="how-it-works">How It Works</h2>
+<p>The full pipeline is five scripts in <a href="https://github.com/ooheap/owen-heap-portfolio/tree/main/projects/western-wildfires"><code>projects/western-wildfires/</code></a>. Each one caches its output as Parquet.</p>
+<section id="fire-data" class="level3">
+<h3 class="anchored" data-anchor-id="fire-data">1 — Fire data</h3>
+<p>Both fire datasets come from NIFC’s public ArcGIS feature services, paged 1,000–2,000 records at a time. Perimeter geometry is simplified on the server (about 200 m) because it’s only used for state-level area and regional maps.</p>
+</section>
+<section id="measuring-burned-area-without-double-counting" class="level3">
+<h3 class="anchored" data-anchor-id="measuring-burned-area-without-double-counting">2 — Measuring burned area without double counting</h3>
+<p>The same fire often appears in several records: different agencies, or a complex plus its member fires. Adding up reported acres overcounts. Instead, each year’s outlines are merged into a single footprint, which is then intersected with state boundaries in an equal-area projection:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>footprint <span class="op">=</span> gpd.GeoDataFrame(geometry<span class="op">=</span>[fires_this_year.union_all()], crs<span class="op">=</span><span class="dv">5070</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>by_state <span class="op">=</span> gpd.overlay(states, footprint, how<span class="op">=</span><span class="st">"intersection"</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>acres <span class="op">=</span> by_state.geometry.area <span class="op">/</span> <span class="fl">4046.856</span>   <span class="co"># m² → acres</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="snowpack" class="level3">
+<h3 class="anchored" data-anchor-id="snowpack">3 — Snowpack</h3>
+<p>Stations come and go over 35 years, so a state’s snowpack is the total April 1 snow water equivalent at its long-record stations divided by those stations’ own median (“% of normal”).</p>
+</section>
+<section id="model" class="level3">
+<h3 class="anchored" data-anchor-id="model">4 — Model</h3>
+<p>Ridge regression on standardized features with one indicator per state, scored by leave-one-year-out cross-validation, with 2026 held out completely.</p>
+</section>
+<section id="figures" class="level3">
+<h3 class="anchored" data-anchor-id="figures">5 — Figures</h3>
+<p>matplotlib and geopandas, rendered to static images.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/ooheap\.github\.io\/owen-heap-portfolio\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Owen Heap · Built with <a href="https://quarto.org">Quarto</a></p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

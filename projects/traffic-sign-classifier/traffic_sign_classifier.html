@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.19">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -74,14 +74,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../assets/img/favicon.ico" rel="icon">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-5c1318cf63eba56dbef7ba16bc7d56f5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-f2a7a6015cbbb7914ebe5c595b2b36cd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-08c04d4f48c264c66ae5ae8726f9d5a1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -117,19 +118,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="stylesheet" href="../../custom.scss">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../index.html">
     <span class="navbar-title">Owen Heap</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -166,6 +166,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -177,7 +178,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -505,83 +506,44 @@ Found 7841 images belonging to 43 classes.</code></pre>
 <div class="cell-output cell-output-stdout">
 <div class="ansi-escaped-output">
 <pre>Epoch 1/20
-
 <span class="ansi-bold">981/981</span> <span class="ansi-green-fg">━━━━━━━━━━━━━━━━━━━━</span> <span class="ansi-bold">44s</span> 34ms/step - accuracy: 0.7185 - loss: 1.0086 - val_accuracy: 0.8822 - val_loss: 0.4856 - learning_rate: 0.0010
-
 Epoch 2/20
-
 <span class="ansi-bold">981/981</span> <span class="ansi-green-fg">━━━━━━━━━━━━━━━━━━━━</span> <span class="ansi-bold">26s</span> 26ms/step - accuracy: 0.9395 - loss: 0.1961 - val_accuracy: 0.9469 - val_loss: 0.1890 - learning_rate: 0.0010
-
 Epoch 3/20
-
 <span class="ansi-bold">981/981</span> <span class="ansi-green-fg">━━━━━━━━━━━━━━━━━━━━</span> <span class="ansi-bold">28s</span> 28ms/step - accuracy: 0.9692 - loss: 0.1044 - val_accuracy: 0.9487 - val_loss: 0.1924 - learning_rate: 0.0010
-
 Epoch 4/20
-
 <span class="ansi-bold">981/981</span> <span class="ansi-green-fg">━━━━━━━━━━━━━━━━━━━━</span> <span class="ansi-bold">27s</span> 27ms/step - accuracy: 0.9710 - loss: 0.0955 - val_accuracy: 0.9495 - val_loss: 0.2416 - learning_rate: 0.0010
-
 Epoch 5/20
-
 <span class="ansi-bold">981/981</span> <span class="ansi-green-fg">━━━━━━━━━━━━━━━━━━━━</span> <span class="ansi-bold">26s</span> 27ms/step - accuracy: 0.9802 - loss: 0.0700 - val_accuracy: 0.9593 - val_loss: 0.1673 - learning_rate: 0.0010
-
 Epoch 6/20
-
 <span class="ansi-bold">981/981</span> <span class="ansi-green-fg">━━━━━━━━━━━━━━━━━━━━</span> <span class="ansi-bold">26s</span> 26ms/step - accuracy: 0.9835 - loss: 0.0553 - val_accuracy: 0.9675 - val_loss: 0.1534 - learning_rate: 0.0010
-
 Epoch 7/20
-
 <span class="ansi-bold">981/981</span> <span class="ansi-green-fg">━━━━━━━━━━━━━━━━━━━━</span> <span class="ansi-bold">27s</span> 27ms/step - accuracy: 0.9856 - loss: 0.0525 - val_accuracy: 0.9509 - val_loss: 0.2811 - learning_rate: 0.0010
-
 Epoch 8/20
-
 <span class="ansi-bold">981/981</span> <span class="ansi-green-fg">━━━━━━━━━━━━━━━━━━━━</span> <span class="ansi-bold">27s</span> 27ms/step - accuracy: 0.9843 - loss: 0.0567 - val_accuracy: 0.9316 - val_loss: 0.3859 - learning_rate: 0.0010
-
 Epoch 9/20
-
 <span class="ansi-bold">981/981</span> <span class="ansi-green-fg">━━━━━━━━━━━━━━━━━━━━</span> <span class="ansi-bold">27s</span> 27ms/step - accuracy: 0.9899 - loss: 0.0383 - val_accuracy: 0.9746 - val_loss: 0.1353 - learning_rate: 0.0010
-
 Epoch 10/20
-
 <span class="ansi-bold">981/981</span> <span class="ansi-green-fg">━━━━━━━━━━━━━━━━━━━━</span> <span class="ansi-bold">26s</span> 27ms/step - accuracy: 0.9900 - loss: 0.0402 - val_accuracy: 0.8630 - val_loss: 0.7330 - learning_rate: 0.0010
-
 Epoch 11/20
-
 <span class="ansi-bold">981/981</span> <span class="ansi-green-fg">━━━━━━━━━━━━━━━━━━━━</span> <span class="ansi-bold">26s</span> 27ms/step - accuracy: 0.9889 - loss: 0.0445 - val_accuracy: 0.9762 - val_loss: 0.1534 - learning_rate: 0.0010
-
 Epoch 12/20
-
 <span class="ansi-bold">981/981</span> <span class="ansi-green-fg">━━━━━━━━━━━━━━━━━━━━</span> <span class="ansi-bold">26s</span> 26ms/step - accuracy: 0.9911 - loss: 0.0330 - val_accuracy: 0.9649 - val_loss: 0.2260 - learning_rate: 0.0010
-
 Epoch 13/20
-
 <span class="ansi-bold">981/981</span> <span class="ansi-green-fg">━━━━━━━━━━━━━━━━━━━━</span> <span class="ansi-bold">26s</span> 27ms/step - accuracy: 0.9948 - loss: 0.0204 - val_accuracy: 0.9843 - val_loss: 0.1167 - learning_rate: 5.0000e-04
-
 Epoch 14/20
-
 <span class="ansi-bold">981/981</span> <span class="ansi-green-fg">━━━━━━━━━━━━━━━━━━━━</span> <span class="ansi-bold">26s</span> 26ms/step - accuracy: 0.9968 - loss: 0.0118 - val_accuracy: 0.9792 - val_loss: 0.1574 - learning_rate: 5.0000e-04
-
 Epoch 15/20
-
 <span class="ansi-bold">981/981</span> <span class="ansi-green-fg">━━━━━━━━━━━━━━━━━━━━</span> <span class="ansi-bold">26s</span> 26ms/step - accuracy: 0.9978 - loss: 0.0076 - val_accuracy: 0.9837 - val_loss: 0.1224 - learning_rate: 5.0000e-04
-
 Epoch 16/20
-
 <span class="ansi-bold">981/981</span> <span class="ansi-green-fg">━━━━━━━━━━━━━━━━━━━━</span> <span class="ansi-bold">26s</span> 26ms/step - accuracy: 0.9970 - loss: 0.0109 - val_accuracy: 0.9811 - val_loss: 0.1579 - learning_rate: 5.0000e-04
-
 Epoch 17/20
-
 <span class="ansi-bold">981/981</span> <span class="ansi-green-fg">━━━━━━━━━━━━━━━━━━━━</span> <span class="ansi-bold">26s</span> 26ms/step - accuracy: 0.9980 - loss: 0.0073 - val_accuracy: 0.9852 - val_loss: 0.1083 - learning_rate: 2.5000e-04
-
 Epoch 18/20
-
 <span class="ansi-bold">981/981</span> <span class="ansi-green-fg">━━━━━━━━━━━━━━━━━━━━</span> <span class="ansi-bold">26s</span> 27ms/step - accuracy: 0.9984 - loss: 0.0061 - val_accuracy: 0.9870 - val_loss: 0.1399 - learning_rate: 2.5000e-04
-
 Epoch 19/20
-
 <span class="ansi-bold">981/981</span> <span class="ansi-green-fg">━━━━━━━━━━━━━━━━━━━━</span> <span class="ansi-bold">25s</span> 26ms/step - accuracy: 0.9983 - loss: 0.0063 - val_accuracy: 0.9853 - val_loss: 0.1248 - learning_rate: 2.5000e-04
-
 Epoch 20/20
-
 <span class="ansi-bold">981/981</span> <span class="ansi-green-fg">━━━━━━━━━━━━━━━━━━━━</span> <span class="ansi-bold">26s</span> 27ms/step - accuracy: 0.9991 - loss: 0.0026 - val_accuracy: 0.9829 - val_loss: 0.1328 - learning_rate: 2.5000e-04
 </pre>
 </div>
@@ -633,99 +595,52 @@ Epoch 20/20
 <div class="cell-output cell-output-stdout">
 <div class="ansi-escaped-output">
 <pre>Found 201 images belonging to 1 classes.
-
 <span class="ansi-bold">7/7</span> <span class="ansi-green-fg">━━━━━━━━━━━━━━━━━━━━</span> <span class="ansi-bold">2s</span> 172ms/step
-
 Mini holdout accuracy: 0.9801
-
                                precision    recall  f1-score   support
 
-
-
                      Speed_30       1.00      1.00      1.00        11
-
                      Speed_50       1.00      1.00      1.00         8
-
                      Speed_60       1.00      1.00      1.00        10
-
                      Speed_70       1.00      1.00      1.00         9
-
                      Speed_80       0.83      1.00      0.91         5
-
              Speed_Limit_Ends       1.00      1.00      1.00         3
-
                     Speed_100       1.00      1.00      1.00         8
-
                     Speed_120       1.00      0.83      0.91         6
-
         Overtaking_Prohibited       1.00      1.00      1.00        10
-
 Overtakeing_Prohibited_Trucks       0.92      1.00      0.96        12
-
                      Priority       1.00      1.00      1.00         8
-
           Priority_Road_Ahead       1.00      1.00      1.00         7
-
                         Yield       1.00      1.00      1.00        10
-
                          STOP       1.00      1.00      1.00         4
-
               Entry_Forbidden       1.00      1.00      1.00         2
-
              Trucks_Forbidden       1.00      1.00      1.00         5
-
     No_Entry(one-way traffic)       1.00      1.00      1.00         7
-
             General Danger(!)       1.00      1.00      1.00         8
-
             Right_Curve_Ahead       1.00      1.00      1.00         2
-
                  Double_Curve       1.00      1.00      1.00         3
-
            Poor_Surface_Ahead       1.00      1.00      1.00         1
-
        Slippery_Surface_Ahead       0.67      1.00      0.80         2
-
         Road_Narrows_On_Right       1.00      1.00      1.00         2
-
                Roadwork_Ahead       1.00      0.93      0.96        14
-
           Traffic_Light_Ahead       1.00      1.00      1.00         3
-
           Warning_Pedestrians       1.00      1.00      1.00         2
-
              Warning_Children       1.00      1.00      1.00         2
-
                 Warning_Bikes       1.00      1.00      1.00         3
-
                      Ice_Snow       1.00      0.50      0.67         4
-
                 Deer_Crossing       1.00      1.00      1.00         1
-
       End_Previous_Limitation       1.00      1.00      1.00         1
-
      Turning_Right_Compulsory       1.00      1.00      1.00         7
-
       Turning_Left_Compulsory       1.00      1.00      1.00         2
-
                    Ahead_Only       1.00      1.00      1.00         4
-
   Straight_Or_Right_Mandatory       1.00      1.00      1.00         2
-
      Passing_Right_Compulsory       1.00      1.00      1.00         9
-
                    Roundabout       1.00      1.00      1.00         2
-
    End_Overtaking_Prohibition       1.00      1.00      1.00         2
 
-
-
                     micro avg       0.98      0.98      0.98       201
-
                     macro avg       0.98      0.98      0.98       201
-
                  weighted avg       0.99      0.98      0.98       201
-
 
 </pre>
 </div>
@@ -800,21 +715,13 @@ predictions = [np.argmax(probas) for probas in probabilities]</code></pre>
 <div class="cell-output cell-output-stdout">
 <div class="ansi-escaped-output">
 <pre>Found 201 images belonging to 1 classes.
-
 <span class="ansi-bold">7/7</span> <span class="ansi-green-fg">━━━━━━━━━━━━━━━━━━━━</span> <span class="ansi-bold">0s</span> 18ms/step
-
 Predictions saved to owen_bcf_module-5.csv
-
    predictions
-
 0           16
-
 1            1
-
 2           38
-
 3           33
-
 4           11
 </pre>
 </div>
@@ -965,7 +872,8 @@ Predictions saved to owen_bcf_module-5.csv
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -974,8 +882,69 @@ Predictions saved to owen_bcf_module-5.csv
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -989,6 +958,7 @@ Predictions saved to owen_bcf_module-5.csv
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1151,44 +1121,54 @@ Predictions saved to owen_bcf_module-5.csv
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1286,6 +1266,9 @@ Predictions saved to owen_bcf_module-5.csv
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 <footer class="footer">
