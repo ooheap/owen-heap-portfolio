@@ -1,0 +1,81 @@
+{
+  "metrics": {
+    "baseline": {
+      "cv_r2": 0.199,
+      "cv_mae_log10": 0.587,
+      "big_year_hit_rate": 0.43,
+      "test_2026_mae_log10": 0.364,
+      "test_2026_west_acres_pred": 4713897
+    },
+    "spring": {
+      "cv_r2": 0.185,
+      "cv_mae_log10": 0.58,
+      "big_year_hit_rate": 0.43,
+      "test_2026_mae_log10": 0.414,
+      "test_2026_west_acres_pred": 8235005
+    },
+    "hindsight": {
+      "cv_r2": 0.396,
+      "cv_mae_log10": 0.505,
+      "big_year_hit_rate": 0.587,
+      "test_2026_mae_log10": 0.409,
+      "test_2026_west_acres_pred": 8250537
+    },
+    "test_2026_west_acres_actual": 5699972
+  },
+  "standardized_coefficients": {
+    "baseline": {
+      "year": 0.294,
+      "st_AZ": -0.004,
+      "st_CA": 0.19,
+      "st_CO": -0.105,
+      "st_ID": 0.116,
+      "st_MT": -0.067,
+      "st_NM": 0.02,
+      "st_NV": 0.052,
+      "st_OR": 0.098,
+      "st_UT": -0.04,
+      "st_WA": -0.034,
+      "st_WY": -0.225
+    },
+    "spring": {
+      "year": 0.247,
+      "snow_pct_normal": -0.04,
+      "spring_tmax_anom": 0.094,
+      "winter_pcpn_pct": 0.03,
+      "may_pdsi": -0.043,
+      "prev_log_acres": 0.056,
+      "st_AZ": -0.0,
+      "st_CA": 0.171,
+      "st_CO": -0.095,
+      "st_ID": 0.106,
+      "st_MT": -0.06,
+      "st_NM": 0.014,
+      "st_NV": 0.045,
+      "st_OR": 0.089,
+      "st_UT": -0.038,
+      "st_WA": -0.03,
+      "st_WY": -0.202
+    },
+    "hindsight": {
+      "year": 0.108,
+      "snow_pct_normal": -0.047,
+      "spring_tmax_anom": 0.01,
+      "winter_pcpn_pct": -0.011,
+      "may_pdsi": 0.097,
+      "prev_log_acres": 0.039,
+      "summer_tmax_anom": 0.486,
+      "st_AZ": 0.012,
+      "st_CA": 0.19,
+      "st_CO": -0.102,
+      "st_ID": 0.109,
+      "st_MT": -0.072,
+      "st_NM": 0.03,
+      "st_NV": 0.056,
+      "st_OR": 0.087,
+      "st_UT": -0.041,
+      "st_WA": -0.046,
+      "st_WY": -0.223
+    }
+  }
+}
