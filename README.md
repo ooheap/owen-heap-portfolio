@@ -1,18 +1,30 @@
-## 🌐 Live Website
-You can view the full portfolio, including my projects and background, at the link below:
+# Owen Heap · Data Science Portfolio
 
-https://ooheap.github.io/owen-heap-portfolio
+Source for my portfolio site, built with [Quarto](https://quarto.org).
 
-## 🛠️ About This Repository
-This repository contains the source code for my personal website, including:
+**Live site:** https://ooheap.github.io/owen-heap-portfolio
 
-Analysis Posts: Data explorations and technical write-ups.
+## Contents
 
-Source Code: Custom SCSS styling and Quarto configurations.
+| Path | What it is |
+|---|---|
+| `index.qmd`, `projects.qmd`, `about.qmd`, `resume.qmd` | Site pages |
+| `posts/` | Project write-ups |
+| `projects/` | Code and data behind some of the projects |
+| `assets/` | Images, resume PDF, video and data files |
+| `custom.scss` | Theme and layout styles |
+| `_freeze/` | Saved code output, so the site builds without re-running every analysis |
 
-Documentation: My professional resume and project assets.
+## Building locally
 
-## 📬 Contact
-Email: ooheap@gmail.com
+```bash
+quarto preview
+```
 
-GitHub: @ooheap
+Pushing to `main` runs `.github/workflows/deploy.yml`, which renders the site and publishes it to the `gh-pages` branch.
+
+## Contact
+
+- Email: ooheap@gmail.com
+- GitHub: [@ooheap](https://github.com/ooheap)
+- LinkedIn: [owen-heap-574a572b6](https://www.linkedin.com/in/owen-heap-574a572b6/)
