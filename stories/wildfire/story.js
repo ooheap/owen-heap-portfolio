@@ -125,7 +125,7 @@
         var yy = m.t + i * rh + rh / 2;
         el('line', { x1: x(t.p10), x2: x(t.p90), y1: yy, y2: yy, stroke: '#b3a797', 'stroke-opacity': 0.5, 'stroke-width': small ? 2 : 2.5, 'stroke-linecap': 'round' }, svg);
         el('circle', { cx: x(t.p10), cy: yy, r: small ? 2.6 : 3.2, fill: '#f0662a' }, svg);
-        if (t.year % 5 === 0 || t.year === 1992 || t.year === 2026) el('text', { x: m.l - 6, y: yy + 4, 'text-anchor': 'end' }, svg, t.year);
+        if ((t.year % 5 === 0 && t.year < 2025) || t.year === 1992 || t.year === 2026) el('text', { x: m.l - 6, y: yy + 4, 'text-anchor': 'end' }, svg, t.year);
       });
     }
 
