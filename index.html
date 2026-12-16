@@ -47,7 +47,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-78bcb232a92ae18182924fa7672361bb.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-891ed923efbb84921edcc422b6b1d066.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-47bf61ea9ced26e378524cfba4c7c61f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -171,9 +171,10 @@ ul.task-list li input[type="checkbox"] {
     <div class="eyebrow">Data Science · BYU-Idaho</div>
     <h1>Hi, I'm Owen Heap.</h1>
     <p class="hero-sub">
-      I'm a data science student who likes questions with real answers in the data.
-      Most of my work is in sports analytics: pitch-level baseball studies,
-      shot charts and predictive models, written up so anyone can follow them.
+      I'm a data science student who goes after questions that have real answers
+      in the data. I build the whole path, from messy public data to a tested model
+      to a story people can explore. Recent work covers wildfire forecasting,
+      pitch-level baseball and computer vision.
     </p>
     <div class="btn-row">
       <a href="projects.html" class="btn-solid">View projects</a>
@@ -184,14 +185,14 @@ ul.task-list li input[type="checkbox"] {
 </section>
 
 <div class="section-head">
-  <h2 class="anchored">Latest project</h2>
+  <h2 class="anchored">Latest projects</h2>
 </div>
 
-<a class="spotlight" href="posts/pitcher-pulled.html">
+<article class="spotlight">
   <img src="assets/pitcher-pulled.jpg" alt="A starting pitcher walking off the mound at night">
   <div class="spotlight-body">
     <div class="eyebrow">MLB · Statcast · Scrollytelling · Dec 2026</div>
-    <h3 class="anchored">Should He Still Be Out There?</h3>
+    <h3 class="anchored"><a class="stretch" href="https://ooheap.github.io/pitcher-pulled/" target="_blank" rel="noopener">Should He Still Be Out There?</a></h3>
     <p>
       Every pitch of the 2026 MLB season, used to test whether managers leave
       their starters in too long. They do, by about three batters, and the
@@ -202,9 +203,34 @@ ul.task-list li input[type="checkbox"] {
       <div class="stat"><b>~3</b><span>batters too late, on average</span></div>
       <div class="stat"><b>148</b><span>extra bullpen innings to fix it</span></div>
     </div>
-    <span class="more">Read the case study →</span>
+    <div class="card-links">
+      <span class="more">Read the interactive story ↗</span>
+      <a class="alt" href="posts/pitcher-pulled.html">Case study</a>
+    </div>
   </div>
-</a>
+</article>
+
+<article class="spotlight spotlight--flip">
+  <img src="assets/western-wildfires.jpg" alt="A wildfire burning along a mountain ridge at dusk, with burned trees in the foreground">
+  <div class="spotlight-body">
+    <div class="eyebrow">Climate · Geospatial · Forecasting · Dec 2026</div>
+    <h3 class="anchored"><a class="stretch" href="stories/wildfire/index.html">Can You See a Fire Season Coming?</a></h3>
+    <p>
+      Thirty-five years of wildfire across eleven Western states, and a 2026
+      forecast made from spring conditions, then checked against what actually
+      burned. You make your own call before the reveal.
+    </p>
+    <div class="stats">
+      <div class="stat"><b>4.3M</b><span>acres burned a year since 2015</span></div>
+      <div class="stat"><b>13</b><span>days earlier start to the season</span></div>
+      <div class="stat"><b>5.7M</b><span>acres in 2026 (8.2M forecast)</span></div>
+    </div>
+    <div class="card-links">
+      <span class="more">Read the interactive story →</span>
+      <a class="alt" href="posts/western-wildfires.html">Case study</a>
+    </div>
+  </div>
+</article>
 
 <div class="section-head">
   <h2 class="anchored">Selected work</h2>
@@ -213,11 +239,11 @@ ul.task-list li input[type="checkbox"] {
 
 <div class="card-grid">
 
-  <a class="proj-card" href="posts/western-wildfires.html">
-    <div class="proj-meta">Climate · Forecasting</div>
-    <h3 class="anchored">Can Winter Predict Fire Season?</h3>
-    <p>35 years of Western wildfire data and a real out-of-sample forecast of 2026. Snowpack turns out to say much less about summer than you'd expect.</p>
-    <div class="tags"><span class="tag">Python</span><span class="tag">geopandas</span><span class="tag">scikit-learn</span></div>
+  <a class="proj-card" href="posts/traffic-sign-classifier.html">
+    <div class="proj-meta">Computer vision · Deep learning</div>
+    <h3 class="anchored">Traffic Sign Classifier</h3>
+    <p>A convolutional neural network trained on 31,000+ images classifies 43 types of German traffic signs with 98.01% accuracy on a holdout set.</p>
+    <div class="tags"><span class="tag">Python</span><span class="tag">TensorFlow</span><span class="tag">CNN</span></div>
     <span class="proj-link">View project →</span>
   </a>
 
@@ -261,7 +287,7 @@ ul.task-list li input[type="checkbox"] {
 <div class="contact-band">
   <div>
     <h3 class="anchored">Let's talk</h3>
-    <p>Open to opportunities in data science and sports analytics.</p>
+    <p>Open to data science and analytics roles.</p>
   </div>
   <div class="btn-row">
     <a class="btn-solid" href="https://www.linkedin.com/in/owen-heap-574a572b6/">LinkedIn</a>
