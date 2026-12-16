@@ -78,14 +78,6 @@ img { display: block; }
   .spread .sc-wrap, .where .stage-wrap, .reveal .stage-wrap { padding-left: calc(var(--slate-w) + 1.5rem); }
 }
 
-/* ----------------------------------------------------------- plate tags */
-.ai-tag {
-  position: absolute; z-index: 30; right: 1rem; bottom: 0.9rem;
-  font-family: var(--sc-font-mono); font-size: 0.62rem; letter-spacing: 0.06em;
-  color: rgb(243 236 226 / 0.62); text-shadow: 0 1px 6px rgb(0 0 0 / 0.9);
-  pointer-events: none;
-}
-
 /* layered planes: boxes overhang the section so travel never shows an edge */
 .plane { position: absolute; inset: -9% 0; pointer-events: none; }
 .plane img { width: 100%; height: 100%; max-width: none; object-fit: cover; }
