@@ -3,6 +3,7 @@ title: "Can Winter Predict Fire Season?"
 description: "35 years of wildfire in the American West: the burned area has doubled, the season starts earlier, and the snowpack tells you much less about summer than you'd expect. Then a real test: forecasting 2026 before it happened."
 categories: [Python, geopandas, scikit-learn, Forecasting, Geospatial, Climate]
 date: 2026-12-15
+image: ../assets/western-wildfires.jpg
 format:
   html:
     toc: true

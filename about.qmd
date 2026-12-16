@@ -14,11 +14,11 @@ toc: false
 </div>
 ```
 
-I'm a senior studying data science at Brigham Young University–Idaho. I like using data to tell a story: finding the question worth asking, building the analysis that answers it, and presenting the result so that people outside the field can follow it.
+I'm a senior studying data science at Brigham Young University–Idaho. I like questions that matter to someone and can actually be settled with data, and I like owning the whole path: finding and cleaning the data, building and testing the model, and presenting the result so people outside the field can follow it.
 
-Most of my personal projects come from sports. Games produce huge amounts of clean, public data, and every fan already has an opinion to test. I've studied when MLB managers pull their starting pitchers, mapped NBA shooting efficiency by court zone, and built a live strikeout predictor. In class I've worked on machine learning, including image classification with neural networks and gradient-boosted regression.
+My projects cover a wide range of problems. I forecast how bad each Western state's wildfire season would be from snowpack and climate records, then tested the model on 2026 before seeing what happened. I used every pitch of the 2026 MLB season to measure what it costs when managers leave starters in too long. I've trained a convolutional neural network that reads German traffic signs with 98% accuracy on held-out images, and an XGBoost model that prices houses with an R² of 0.92.
 
-Right now I'm building on that with more work in machine learning and data visualization.
+The habits carry across all of it. I check the data before trusting it, test models on data they haven't seen, and say plainly what the results do and don't show. I work in Python, R and SQL, and I put as much care into the communication as the modeling, from clear charts to interactive data stories.
 
 ## What I work with
 
@@ -30,11 +30,11 @@ Right now I'm building on that with more work in machine learning and data visua
   </div>
   <div>
     <h4>Analysis &amp; modeling</h4>
-    <div class="skills-strip"><span class="skill-pill">pandas</span><span class="skill-pill">tidyverse</span><span class="skill-pill">Statistics</span><span class="skill-pill">Machine learning</span></div>
+    <div class="skills-strip"><span class="skill-pill">pandas</span><span class="skill-pill">tidyverse</span><span class="skill-pill">scikit-learn</span><span class="skill-pill">XGBoost</span><span class="skill-pill">TensorFlow</span><span class="skill-pill">geopandas</span><span class="skill-pill">Statistics</span><span class="skill-pill">Forecasting</span></div>
   </div>
   <div>
     <h4>Visualization &amp; tools</h4>
-    <div class="skills-strip"><span class="skill-pill">ggplot2</span><span class="skill-pill">matplotlib</span><span class="skill-pill">Tableau</span><span class="skill-pill">Quarto</span><span class="skill-pill">Git</span></div>
+    <div class="skills-strip"><span class="skill-pill">ggplot2</span><span class="skill-pill">matplotlib</span><span class="skill-pill">Tableau</span><span class="skill-pill">Streamlit</span><span class="skill-pill">Quarto</span><span class="skill-pill">Git</span></div>
   </div>
 </div>
 ```

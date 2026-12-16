@@ -1,22 +1,58 @@
 ---
 title: "Projects"
-description: "Sports analytics studies, machine learning models and interactive tools, newest first."
+description: "Interactive data stories, machine learning models and sports analytics studies, newest first."
 toc: false
 page-layout: full
 ---
 
 ```{=html}
-<div class="section-head"><h2>Sports analytics</h2></div>
+<div class="section-head"><h2>Interactive data stories</h2></div>
 
 <div class="card-grid">
 
-  <a class="proj-card" href="posts/pitcher-pulled.html">
+  <article class="proj-card">
+    <div class="proj-meta">Climate · Dec 2026</div>
+    <h3><a class="stretch" href="stories/wildfire/index.html">Can You See a Fire Season Coming?</a></h3>
+    <p>35 years of Western wildfire: burned area has doubled and the season starts two weeks earlier. Snowpack barely predicts a bad year, and a forecast for 2026 checked against what burned shows why.</p>
+    <div class="tags"><span class="tag">Python</span><span class="tag">geopandas</span><span class="tag">scikit-learn</span><span class="tag">Forecasting</span></div>
+    <div class="card-links"><span class="proj-link">Read the story →</span><a class="alt" href="posts/western-wildfires.html">Case study</a></div>
+  </article>
+
+  <article class="proj-card">
     <div class="proj-meta">MLB · Dec 2026</div>
-    <h3>Should He Still Be Out There?</h3>
+    <h3><a class="stretch" href="https://ooheap.github.io/pitcher-pulled/" target="_blank" rel="noopener">Should He Still Be Out There?</a></h3>
     <p>A scrolling data story built from every pitch of the 2026 MLB season. Managers pull their starters about three batters too late, and it costs each team 6.3 runs a season.</p>
     <div class="tags"><span class="tag">Python</span><span class="tag">Statcast</span><span class="tag">Retrosheet</span><span class="tag">Scrollytelling</span></div>
+    <div class="card-links"><span class="proj-link">Read the story ↗</span><a class="alt" href="posts/pitcher-pulled.html">Case study</a></div>
+  </article>
+
+</div>
+
+<div class="section-head"><h2>Machine learning &amp; prediction</h2></div>
+
+<div class="card-grid">
+
+  <a class="proj-card" href="posts/traffic-sign-classifier.html">
+    <div class="proj-meta">Computer vision · Oct 2026</div>
+    <h3>Traffic Sign Classifier</h3>
+    <p>A convolutional neural network trained on 31,000+ images classifies 43 types of German traffic signs with 98.01% accuracy on a holdout set.</p>
+    <div class="tags"><span class="tag">Python</span><span class="tag">TensorFlow</span><span class="tag">CNN</span></div>
     <span class="proj-link">View project →</span>
   </a>
+
+  <a class="proj-card" href="posts/house-price-prediction.html">
+    <div class="proj-meta">Regression · Oct 2026</div>
+    <h3>House Price Prediction</h3>
+    <p>An XGBoost model estimates home sale prices from property features, engineered age and renovation variables, and ZIP code (R² = 0.92 on test data).</p>
+    <div class="tags"><span class="tag">Python</span><span class="tag">XGBoost</span><span class="tag">pandas</span></div>
+    <span class="proj-link">View project →</span>
+  </a>
+
+</div>
+
+<div class="section-head"><h2>Sports analytics</h2></div>
+
+<div class="card-grid">
 
   <a class="proj-card" href="posts/kings-of-the-court.html">
     <div class="proj-meta">NBA · May 2026</div>
@@ -47,36 +83,6 @@ page-layout: full
     <h3>NFL Home Field Advantage</h3>
     <p>Fifteen seasons of NFL results show a steady home-team edge, and a 2019 season where it nearly disappeared.</p>
     <div class="tags"><span class="tag">Python</span><span class="tag">Lets-Plot</span><span class="tag">nfl_data_py</span></div>
-    <span class="proj-link">View project →</span>
-  </a>
-
-</div>
-
-<div class="section-head"><h2>Machine learning &amp; forecasting</h2></div>
-
-<div class="card-grid">
-
-  <a class="proj-card" href="posts/western-wildfires.html">
-    <div class="proj-meta">Climate · Dec 2026</div>
-    <h3>Can Winter Predict Fire Season?</h3>
-    <p>35 years of Western wildfire: burned area has doubled and the season starts two weeks earlier. But snowpack barely predicts a bad year, and an out-of-sample test on 2026 shows why. Includes an interactive story.</p>
-    <div class="tags"><span class="tag">Python</span><span class="tag">geopandas</span><span class="tag">scikit-learn</span><span class="tag">Forecasting</span></div>
-    <span class="proj-link">View project →</span>
-  </a>
-
-  <a class="proj-card" href="posts/traffic-sign-classifier.html">
-    <div class="proj-meta">Computer vision · Oct 2026</div>
-    <h3>Traffic Sign Classifier</h3>
-    <p>A convolutional neural network trained on 31,000+ images classifies 43 types of German traffic signs with 98.01% accuracy on a holdout set.</p>
-    <div class="tags"><span class="tag">Python</span><span class="tag">TensorFlow</span><span class="tag">CNN</span></div>
-    <span class="proj-link">View project →</span>
-  </a>
-
-  <a class="proj-card" href="posts/house-price-prediction.html">
-    <div class="proj-meta">Regression · Oct 2026</div>
-    <h3>House Price Prediction</h3>
-    <p>An XGBoost model estimates home sale prices from property features, engineered age and renovation variables, and ZIP code (R² = 0.92 on test data).</p>
-    <div class="tags"><span class="tag">Python</span><span class="tag">XGBoost</span><span class="tag">pandas</span></div>
     <span class="proj-link">View project →</span>
   </a>
 

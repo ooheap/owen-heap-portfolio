@@ -367,3 +367,37 @@ code, pre { font-size: 0.875em; }
 
 /*-- TOC ---------------------------------------------------------------- */
 #TOC, nav#TOC { font-size: 0.875rem; }
+
+/*-- Two-link cards: the whole card opens the story, a second link opens the case study */
+.spotlight, .proj-card { position: relative; }
+.spotlight + .spotlight { margin-top: 1.5rem; }
+.spotlight--flip {
+  grid-template-columns: 1fr 1.1fr;
+  img { order: 2; }
+  @media (max-width: 767px) { grid-template-columns: 1fr; img { order: 0; } }
+}
+.stretch {
+  color: inherit !important;
+  text-decoration: none !important;
+  &::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+  &:focus-visible { outline: none; }
+  &:focus-visible::after { outline: 2px solid $accent; outline-offset: -2px; border-radius: 12px; }
+}
+.card-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 1.25rem;
+  .alt {
+    position: relative;
+    z-index: 2;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: $muted;
+    text-decoration: underline;
+    text-decoration-color: rgba($muted, 0.45);
+    text-underline-offset: 3px;
+    &:hover { color: $accent; text-decoration-color: currentColor; }
+  }
+}
+.spotlight .card-links .alt { font-size: 0.95rem; }
