@@ -3,6 +3,7 @@ project:
   output-dir: docs
   resources:
     - assets/kings_of_the_court.mp4
+    - stories/**
 
 website:
   title: "Owen Heap"

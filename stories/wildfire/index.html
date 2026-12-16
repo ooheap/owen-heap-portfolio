@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Can you see a fire season coming? · Western wildfires, 1992 to 2026</title>
+<meta name="description" content="Thirty-five years of Western US wildfires, eleven states, and a 2026 forecast checked against what actually burned. Make your own call first.">
+<meta name="theme-color" content="#0d0b0a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230d0b0a'/><path d='M16 6c1 5 6 7 6 13a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-7 1-10z' fill='%23f0662a'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Geist+Mono:wght@400..600&family=Geist:wght@300..700&display=swap">
+<link rel="preload" as="image" href="assets/hero-plate.webp">
+<link rel="stylesheet" href="scrollcraft.css">
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+
+<span data-sc-progress></span>
+<div class="sc-grain" aria-hidden="true"></div>
+
+<nav aria-label="Chapters">
+  <ol class="slate" id="slate">
+    <li><a href="#scale">Scale</a></li>
+    <li><a href="#trend">Trend</a></li>
+    <li><a href="#season">Season</a></li>
+    <li><a href="#where">Where</a></li>
+    <li><a href="#why">Why</a></li>
+    <li><a href="#call">Your call</a></li>
+    <li><a href="#reveal">2026</a></li>
+    <li><a href="#credits">Credits</a></li>
+  </ol>
+</nav>
+
+<main id="top">
+
+  <!-- 1 · COLD OPEN: pin + layered planes. Ridge, title, snags, embers. -->
+  <section class="hero" id="open" data-sc-act="pin" data-sc-span="1.6">
+    <div data-sc-stage>
+      <div class="plane plane--plate" data-sc-parallax="-0.5"><img src="assets/hero-plate.webp" alt="A wildfire burning along a mountain ridge at dusk, smoke rising into a dark sky." width="2400" height="1340" fetchpriority="high"></div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="hero-copy" data-sc-cue="0 0.78 0">
+        <h1 class="sc-display" data-sc-kinetic="lines">Can you see a fire season coming?</h1>
+        <p>Thirty-five years of fire across eleven Western states, and one forecast for 2026 that we got to check.</p>
+      </div>
+      <div class="plane plane--snags" data-sc-parallax="-2"><div class="snag snag--a"><img src="assets/hero-snags.webp" alt="" width="2400" height="1340"></div><div class="snag snag--b" aria-hidden="true"><img src="assets/hero-snags.webp" alt="" width="2400" height="1340"></div></div>
+      <div class="plane plane--embers" data-sc-parallax="-2.8"><img src="assets/embers.webp" alt="" width="2200" height="1228"></div>
+      <div class="floor" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- 2 · SCALE: flow + count, the 2020 map -->
+  <section class="spread" id="scale">
+    <div class="sc-wrap split">
+      <div class="stack" data-sc-in data-sc-stagger="70">
+        <p class="big big--xl"><span data-sc-count="0 9.0" data-sc-count-ms="1600" data-bind="recordM">0</span><small>million acres burned in <span data-bind="recordYear"></span></small></p>
+        <p class="lede">That was the worst year since 1992 across the eleven Western states, more ground than the whole state of Maryland.</p>
+        <p class="body">Every orange shape on the map is a fire perimeter mapped that year. Three of the five worst years on record have come since 2017.</p>
+      </div>
+      <figure class="map-fig" data-sc-in>
+        <div class="map" id="map2020">
+          <svg aria-hidden="true"></svg>
+          <img src="assets/fires-2020.webp" alt="Map of the eleven Western states with the fires of 2020 marked, heaviest in California, Oregon, Washington and Colorado." width="2000" height="2342" loading="lazy">
+        </div>
+        <figcaption class="cap"><i style="background:#f0662a"></i>Burned in <span data-bind="recordYear"></span> · mapped fire perimeters, NIFC</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 3 · TREND: reveal wipe, years arrive in order -->
+  <section class="spread spread--alt" id="trend" data-sc-act="flow">
+    <div class="sc-wrap">
+      <div class="chart-head">
+        <div class="stack" data-sc-in data-sc-stagger="70">
+          <h2 class="sc-display sc-display--md">The bad years keep coming closer together.</h2>
+          <p class="body" id="trendText"></p>
+        </div>
+        <p class="mono" data-sc-in>Acres burned per year, eleven Western states</p>
+      </div>
+      <div data-sc-reveal="left" data-sc-reveal-at="0.16 0.5">
+        <svg class="chart" id="trendChart" role="img" aria-labelledby="trendTitle"><title id="trendTitle">Bar chart of acres burned each year from 1992 to 2026, with averages for three eras</title></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · SEASON: layered plate (hillside in front, title between, smoke behind) -->
+  <section class="plate season" id="season" data-sc-act="flow">
+    <div class="plane plane--back" data-sc-parallax="1.4"><img src="assets/season-plate.webp" alt="" width="2400" height="1340" loading="lazy"></div>
+    <div class="season-scrim" aria-hidden="true"></div>
+    <div class="plate-copy">
+      <h2 class="sc-display sc-display--lg">The season starts sooner.</h2>
+    </div>
+    <div class="plane plane--front" data-sc-parallax="-1.1"><img src="assets/season-fg-v2.webp" alt="Dry golden hills with oak trees, a column of wildfire smoke rising behind the far ridge." width="2400" height="1340" loading="lazy"></div>
+    <div class="floor" aria-hidden="true"></div>
+  </section>
+
+  <section class="spread" aria-labelledby="calHead">
+    <div class="sc-wrap split">
+      <div class="stack" data-sc-in data-sc-stagger="70">
+        <h2 class="sc-display sc-display--md" id="calHead">About two weeks earlier than it used to.</h2>
+        <p class="lede" id="calText"></p>
+        <p class="body" id="calText2"></p>
+      </div>
+      <figure data-sc-in>
+        <svg class="chart" id="calChart" role="img" aria-labelledby="calTitle"><title id="calTitle">For each year, the span of dates when large fires started, from the first tenth to the last tenth</title></svg>
+        <figcaption class="cap calendar-legend"><span><i style="background:#f0662a"></i>First 10% of big fires had started</span><span><i style="background:#b3a797"></i>Middle 80% of start dates</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 5 · WHERE: pin, the map fills decade by decade -->
+  <section class="where" id="where" data-sc-act="pin" data-sc-span="2">
+    <div data-sc-stage>
+      <div class="stage-wrap">
+        <div>
+          <h2 class="sc-display sc-display--md">Where it burns</h2>
+          <p class="lede" style="margin-top:1rem">Every mapped fire since 1992, one decade at a time.</p>
+          <ul class="decades" id="decades">
+            <li data-sc-cue="0.04 1 0.3 0"><i style="background:var(--dec-1)"></i><span>1990s</span><span data-dec="0"></span></li>
+            <li data-sc-cue="0.22 1 0.3 0"><i style="background:var(--dec-2)"></i><span>2000s</span><span data-dec="1"></span></li>
+            <li data-sc-cue="0.40 1 0.3 0"><i style="background:var(--dec-3)"></i><span>2010s</span><span data-dec="2"></span></li>
+            <li data-sc-cue="0.58 1 0.3 0"><i style="background:var(--dec-4)"></i><span>2020s</span><span data-dec="3"></span></li>
+          </ul>
+          <p class="body where-close" id="whereText" data-sc-cue="0.72 1 0.4 0"></p>
+        </div>
+        <div class="map" id="mapDecades">
+          <svg aria-hidden="true"></svg>
+          <img data-sc-cue="0.04 1 0.3 0" data-sc-rise="0" src="assets/fires-1990s.webp" alt="" width="2000" height="2342">
+          <img data-sc-cue="0.22 1 0.3 0" data-sc-rise="0" src="assets/fires-2000s.webp" alt="" width="2000" height="2342">
+          <img data-sc-cue="0.40 1 0.3 0" data-sc-rise="0" src="assets/fires-2010s.webp" alt="" width="2000" height="2342">
+          <img data-sc-cue="0.58 1 0.3 0" data-sc-rise="0" src="assets/fires-2020s.webp" alt="Map of every mapped Western wildfire since 1992, colored by decade; the newest decades cover the most ground in California, Oregon and Washington." width="2000" height="2342">
+          <svg class="labels" aria-hidden="true"></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · WHY: the surprise lands as numbers -->
+  <section class="spread" id="why">
+    <div class="sc-wrap">
+      <div class="stack" data-sc-in data-sc-stagger="70" style="max-width:48rem">
+        <h2 class="sc-display sc-display--md">Winter snow barely predicts it. Summer heat does.</h2>
+        <p class="lede">A thin snowpack sounds like the obvious warning sign: less snow, drier forests, an early start. Across <span data-bind="nSeasons"></span> state-seasons, it turned out to be a weak one.</p>
+      </div>
+      <div class="why-grid">
+        <figure data-sc-in>
+          <div class="r r--snow"><span class="big" data-sc-count="0 -0.16" data-bind-count="corrSnow">0</span><span class="mono">correlation</span></div>
+          <svg class="chart" id="scSnow" role="img" aria-label="Scatter plot of April 1 snowpack against acres burned relative to normal; the points form a shapeless cloud."></svg>
+          <figcaption class="cap">April 1 snowpack, % of normal → acres burned vs. that state's usual year</figcaption>
+        </figure>
+        <figure data-sc-in>
+          <div class="r r--heat"><span class="big" data-sc-count="0 0.61" data-bind-count="corrHeat">0</span><span class="mono">correlation</span></div>
+          <svg class="chart" id="scHeat" role="img" aria-label="Scatter plot of summer temperature anomaly against acres burned relative to normal; hotter summers clearly burn more."></svg>
+          <figcaption class="cap">Summer high temperature vs. normal, °F → acres burned vs. that state's usual year</figcaption>
+        </figure>
+      </div>
+      <div class="skill" data-sc-in>
+        <h3 class="sc-display" style="font-size:var(--sc-t-xl)">How much of the swing from year to year each model explains</h3>
+        <p class="body" style="margin-top:0.6rem">Each model was trained without one year and then asked to predict it, for every year from 1993 to 2025. 2026 was kept out entirely. 1.0 would be perfect.</p>
+        <div class="bars" id="bars"></div>
+        <p class="body" style="margin-top:1.6rem">Spring conditions add nothing over the long-run trend. Summer heat doubles what the model can explain, but you only know the summer once it's over.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · SPRING 2026: authored quiet, then the visitor commits -->
+  <section class="spring" id="call">
+    <div class="plate" data-sc-act="flow">
+      <div class="plane plane--back" data-sc-parallax="1.2"><img src="assets/spring.webp" alt="A jagged mountain range at sunrise with only thin streaks of snow, dry sagebrush slopes in front." width="2200" height="1228" loading="lazy"></div>
+      <div class="spring-scrim" aria-hidden="true"></div>
+      <div class="plate-copy">
+        <h2 class="sc-display sc-display--lg">It's June 1, 2026.</h2>
+        <p class="lede" style="margin:1rem auto 0;color:#efe6da">The mountains should still be white.</p>
+      </div>
+    </div>
+    <div class="call sc-wrap">
+      <div class="facts" data-sc-in data-sc-stagger="90">
+        <div class="fact">
+          <p class="big big--cold"><span data-bind="snow26"></span>%</p>
+          <p class="body">Western snowpack on April 1, as a share of normal. The lowest in <span data-bind="years"></span> years. The old low was <span data-bind="prevLow"></span>, in <span data-bind="prevLowYear"></span>.</p>
+        </div>
+        <div class="fact">
+          <p class="big big--warm">+<span data-bind="spring26"></span>°F</p>
+          <p class="body">Spring high temperatures above normal, averaged across the eleven states. The hottest spring in the <span data-bind="years"></span>-year record.</p>
+        </div>
+      </div>
+      <form class="bet" id="bet" data-sc-in>
+        <h3>Make your call.</h3>
+        <p class="body">How many acres will burn across the West in 2026? The model makes its forecast from these same spring numbers, and it's coming up next.</p>
+        <div class="bet__read"><output id="betOut" for="betRange">4.0</output><span>million acres</span></div>
+        <div class="range">
+          <input type="range" id="betRange" min="0.5" max="10" step="0.1" value="4" aria-label="Your forecast, in millions of acres">
+          <div class="ticks" id="betTicks" aria-hidden="true"></div>
+        </div>
+        <div class="bet__go">
+          <button class="btn" type="submit">Lock in my call</button>
+          <span class="bet__locked" id="betLocked" role="status"></span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 8 · PEAK: the forecast burns away to show what happened -->
+  <section class="reveal" id="reveal" data-sc-act="pin" data-sc-span="3.2">
+    <div data-sc-stage>
+      <div class="stage-wrap">
+        <div class="beats">
+          <div class="beat" data-sc-cue="0 0.3 0">
+            <div class="stack">
+              <h2 class="sc-display">The model said <span data-bind="fcM"></span> million acres.</h2>
+              <p class="body">Every state above its normal year. Nevada and Colorado highest, at nearly ten times normal. This map is the forecast it made on June 1.</p>
+            </div>
+          </div>
+          <div class="beat" data-sc-cue="0.3 0.64 0.25 0.3">
+            <div class="stack">
+              <h2 class="sc-display">What burned: <span class="ember"><span data-bind="acM"></span> million</span>.</h2>
+              <p class="body" id="revealText"></p>
+            </div>
+          </div>
+          <div class="beat" data-sc-cue="0.62 1 0.25 0">
+            <div class="stack">
+              <h2 class="sc-display" id="verdictHead">Right about the year. Wrong about the map.</h2>
+              <p class="body" id="verdictText"></p>
+            </div>
+            <div class="ruler" id="ruler" aria-hidden="true">
+              <div class="ruler__line"></div>
+              <div class="ruler__scale"><span>0</span><span>2.5M</span><span>5M</span><span>7.5M</span><span>10M acres</span></div>
+            </div>
+          </div>
+        </div>
+        <figure>
+          <div class="burn" id="burn" data-sc-verify-state="burn:0">
+            <canvas id="burnCanvas" role="img" aria-label="Map of the eleven Western states. The 2026 forecast, by state, burns away to reveal what actually burned: far less than forecast in Arizona and California, far more in Colorado, Utah, Washington and Oregon."></canvas>
+          </div>
+          <figcaption class="burn-key">
+            <div class="burn-key__bar"></div>
+            <div class="burn-key__lbl"><span>0.1× normal</span><span>a normal year</span><span>10× normal</span></div>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 · CREDITS: trunks in front, title between, burned forest behind -->
+  <section id="credits">
+    <div class="plate credits-plate" data-sc-act="flow">
+      <div class="plane plane--back" data-sc-parallax="1.2"><img src="assets/aftermath-plate.webp" alt="" width="2400" height="1340" loading="lazy"></div>
+      <div class="credits-scrim" aria-hidden="true"></div>
+      <div class="plate-copy">
+        <h2 class="sc-display sc-display--lg">Spring gives a hint. Summer decides.</h2>
+      </div>
+      <div class="plane plane--front" data-sc-parallax="-1.2"><img src="assets/aftermath-fg.webp" alt="A burned forest the following summer, black trunks standing over pink fireweed in morning light." width="2400" height="1340" loading="lazy"></div>
+    </div>
+    <div class="roll">
+      <div class="sc-wrap" data-sc-in data-sc-stagger="80">
+        <p class="lede">The thinnest snowpack and hottest spring in <span data-bind="years"></span> years pointed at a huge 2026. It was big, the <span data-bind="rank"></span> worst year in <span data-bind="years"></span>, but where it burned depended on a summer nobody could see in June.</p>
+        <dl>
+          <div><dt>Fire</dt><dd>National Interagency Fire Center: InFORM fire occurrence, Interagency Fire Perimeter History, and WFIGS perimeters. Burned area is the union of mapped perimeters, so overlapping fires are never counted twice.</dd></div>
+          <div><dt>Snow</dt><dd>USDA NRCS SNOTEL, April 1 snow water equivalent at long-running stations.</dd></div>
+          <div><dt>Weather</dt><dd>NOAA NCEI nClimDiv: monthly temperature, precipitation and drought index by state.</dd></div>
+          <div><dt>Model</dt><dd>Ridge regression on log acres by state and year, scored by leaving one year out at a time. The 2026 season was held back until the end.</dd></div>
+          <div><dt>Pictures</dt><dd>The photographs on this page are AI-generated illustrations made with Google Gemini. They show no real fire. Every map and chart is drawn from the data above.</dd></div>
+          <div><dt>Story, data and analysis</dt><dd>Owen Heap</dd></div>
+        </dl>
+        <a class="cta" href="../../posts/western-wildfires.html">Read the methods</a>
+        <p class="home"><a href="../../index.html">Owen Heap · portfolio</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="scrollcraft.js"></script>
+<script src="story.js"></script>
+</body>
+</html>

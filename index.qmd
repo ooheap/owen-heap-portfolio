@@ -55,6 +55,14 @@ toc: false
 
 <div class="card-grid">
 
+  <a class="proj-card" href="posts/western-wildfires.html">
+    <div class="proj-meta">Climate · Forecasting</div>
+    <h3>Can Winter Predict Fire Season?</h3>
+    <p>35 years of Western wildfire data and a real out-of-sample forecast of 2026. Snowpack turns out to say much less about summer than you'd expect.</p>
+    <div class="tags"><span class="tag">Python</span><span class="tag">geopandas</span><span class="tag">scikit-learn</span></div>
+    <span class="proj-link">View project →</span>
+  </a>
+
   <a class="proj-card" href="posts/kings-of-the-court.html">
     <div class="proj-meta">NBA · Visualization</div>
     <h3>Kings of the Court</h3>
@@ -68,14 +76,6 @@ toc: false
     <h3>MLB Strikeout Predictor</h3>
     <p>A live Streamlit app that projects a starter's strikeouts against any opponent from K/9, opponent K% and expected innings.</p>
     <div class="tags"><span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">MLB Stats API</span></div>
-    <span class="proj-link">View project →</span>
-  </a>
-
-  <a class="proj-card" href="posts/traffic-sign-classifier.html">
-    <div class="proj-meta">Machine learning · Computer vision</div>
-    <h3>Traffic Sign Classifier</h3>
-    <p>A convolutional neural network that sorts German traffic signs into 43 classes, reaching 98% accuracy on a holdout set.</p>
-    <div class="tags"><span class="tag">Python</span><span class="tag">TensorFlow</span><span class="tag">CNN</span></div>
     <span class="proj-link">View project →</span>
   </a>
 

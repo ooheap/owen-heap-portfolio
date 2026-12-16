@@ -1,0 +1,186 @@
+---
+title: "Can Winter Predict Fire Season?"
+description: "35 years of wildfire in the American West: the burned area has doubled, the season starts earlier, and the snowpack tells you much less about summer than you'd expect. Then a real test: forecasting 2026 before it happened."
+categories: [Python, geopandas, scikit-learn, Forecasting, Geospatial, Climate]
+date: 2026-12-15
+format:
+  html:
+    toc: true
+    code-fold: true
+    code-tools: false
+---
+
+## Overview
+
+::: {.callout-tip}
+## There's an interactive version
+This page is the methods write-up. For the story version, where you make your own call on 2026 before the forecast is revealed, [open the interactive story](../stories/wildfire/index.html).
+:::
+
+Every spring, the same question comes up across the West: *the snowpack is low, so is this going to be a bad fire year?* It sounds reasonable. Less snow means drier forests earlier in the summer.
+
+I wanted to test that idea with data. I combined:
+
+- **Fire outlines** for every fire over 1,000 acres in the 11 Western states, 1992–2026 (National Interagency Fire Center)
+- **April 1 snowpack** from about 600 mountain snow-monitoring stations (USDA SNOTEL)
+- **Monthly temperature, precipitation and drought** by state (NOAA)
+
+The result is a table of 385 state-seasons (11 states × 35 years). I used it to answer four questions:
+
+1. Is the West burning more than it used to?
+2. Is the fire season getting longer?
+3. What actually drives a bad year: winter snow or summer heat?
+4. Could you have predicted 2026's fire season back in the spring?
+
+---
+
+## A sense of scale
+
+![](../assets/wildfire/fig1_hook_2020.png)
+
+In 2020, fires over 1,000 acres burned **9.0 million acres** across the West. That's about 14,000 square miles, more than the entire state of Maryland, in one season. It's the worst year in this dataset. Nine of the top ten years have come since 2005.
+
+---
+
+## 1. The West burns more than twice as much as it used to
+
+![](../assets/wildfire/fig2_acres_trend.png)
+
+Fire years swing a lot. 2019 burned 1.4 million acres and 2020 burned 9.0 million. But the averages tell a clear story:
+
+| Period | Average acres burned per year |
+|---|---|
+| 1992–2004 | 1.9 million |
+| 2005–2014 | 3.5 million |
+| 2015–2026 | 4.3 million |
+
+A log-linear trend fit puts the increase at roughly **4% per year** (p = 0.002), which compounds to about a doubling every 18 years.
+
+---
+
+## 2. The season starts earlier, but ends about the same time
+
+![](../assets/wildfire/fig3_season_window.png)
+
+For each year, I took the discovery dates of every large fire and found when the first 10% and the last 10% started. The span between them is the core fire season.
+
+- **Start:** in 1992–2004, the season's first tenth of large fires had started by about **June 9**. Since 2015, that date has moved to about **May 27**, roughly two weeks earlier.
+- **End:** the late edge hasn't moved. It stays around the start of September.
+
+So "the fire season is getting longer" is half right. It's getting longer *at the front*. This trend is weaker than the acreage trend (the early-start shift is borderline significant, p ≈ 0.05), so I'd call it a pattern worth watching rather than a settled result.
+
+---
+
+## 3. Where it burns
+
+![](../assets/wildfire/fig4_map_by_period.png)
+
+The map shows every large fire outline since 1992, with newer fires in darker shades drawn on top. Two kinds of fire country stand out:
+
+- **Forested mountains**: the Sierra Nevada, the Cascades, central Idaho and Arizona's Mogollon Rim. Recent fires (darkest) dominate here.
+- **Sagebrush rangeland**: northern Nevada, southern Idaho and eastern Oregon. These fires are huge, fast and mostly grass-driven, and many of them are older.
+
+![](../assets/wildfire/fig4b_states.png)
+
+The increase isn't uniform. In absolute terms, **Oregon, Washington and California** account for most of it; each now burns two to three and a half times as much of its land per year as it did before 2009. **Nevada** is the exception: it burns *less* than it used to. Idaho has been high the whole time. Over the full record it burns about 1% of the state in an average year, the most of any Western state.
+
+---
+
+## 4. What drives a bad year?
+
+To compare states fairly, I measured each state-season against that state's own typical year. "10×" means ten times the acres that state usually burns.
+
+![](../assets/wildfire/fig5_drivers.png)
+
+This was the surprise. **Winter snowpack barely matters on its own** (correlation −0.16). Low-snow years lean slightly worse, but plenty of low-snow years were quiet and plenty of big-snow years burned hard.
+
+**Summer heat matters a lot** (correlation 0.61). Summers 2–4 °F hotter than normal are when states have their 5–20× years. Heat dries out fuel regardless of how much snow fell in March.
+
+---
+
+## 5. Could you forecast it?
+
+I built three models that predict each state's (log-scale) acres burned. Each was tested with **leave-one-year-out cross-validation**: to score 2012, for example, the model is trained on every year *except* 2012 and then asked to predict 2012.
+
+| Model | What it knows | R² (cross-validated) | Big years caught* |
+|---|---|---|---|
+| Baseline | Each state's typical year + the long-run trend | 0.20 | 43% |
+| Spring forecast | + April snowpack, spring heat, winter precipitation, May drought index, last year's fires | 0.19 | 43% |
+| Hindsight | + the summer's actual temperatures | 0.40 | 59% |
+
+<small>*Share of each state's top-third years that the model also ranked in its top third.</small>
+
+![](../assets/wildfire/fig6_skill.png)
+
+**The spring forecast doesn't beat the baseline.** Everything you know by June 1 adds no skill beyond "a typical year for this state, adjusted for the trend." Knowing the summer's heat doubles the explained variation, but you can't know that in May. Even then, 60% of the variation is left unexplained. That's the part driven by lightning, human ignitions and where fires happen to start.
+
+The models are ridge regressions with a separate baseline for each state. With only 35 seasons, a flexible model would mostly memorize noise, so I kept it simple on purpose.
+
+---
+
+## 6. The real test: 2026
+
+The cross-validation above still trains on data from *after* the years it predicts. For an honest test, I trained on **1993–2025 only** and predicted 2026, a season the model never saw.
+
+2026 looked like a setup for disaster:
+
+- The **lowest Western snowpack in the 35-year record**: 31% of normal (the previous low was 46%, in 2015)
+- The **hottest spring** on record in this data, about 4.9 °F above normal
+- The **second-hottest summer**
+
+![](../assets/wildfire/fig7_2026_reveal.png)
+
+The spring model forecast **8.2 million acres**, which would have been the second-worst year on record. What actually burned was **5.7 million**: a bad year (7th of 35), but not a historic one.
+
+- **Got right:** Colorado and Utah burned about 9–10× their normal year, close to the forecast.
+- **Undercalled:** Oregon and Washington burned 6.5–6.7× normal, far more than predicted.
+- **Overcalled:** California and Arizona, forecast for 4–5× normal, came in at *half* their normal.
+
+Even the hindsight model, which was given 2026's actual summer heat, predicted 8.2 million acres. Climate set the stage, but it didn't decide which states burned.
+
+---
+
+## Takeaways
+
+- **The trend is the most reliable forecast.** The West burns about twice what it did 30 years ago, and that trend predicts as well as any spring conditions do.
+- **Snowpack is a weak signal on its own.** A low-snow winter raises the odds a little; a hot summer raises them a lot.
+- **Big fire years are partly luck.** Even with perfect knowledge of summer temperatures, most of the year-to-year variation is unexplained, because ignitions and wind events aren't in climate data.
+
+## Limitations & next steps
+
+- **Data consistency.** Fire outlines come from two NIFC sources (perimeter history through 2024 and WFIGS since 2020). Overlapping outlines are merged before measuring area, so nothing is counted twice, but record-keeping in the 1990s was less complete. Some of the early-year increase could come from better reporting.
+- **Season timing** comes from the InFORM occurrence records, which under-represent non-federal fires before the mid-2000s.
+- **Snowpack in Arizona and New Mexico** rests on only 4–16 stations per state, so those values are noisy.
+- **Next:** add fuel moisture and previous-year grass growth (could they explain California's quiet 2026?), try a model at a finer grid resolution, and test seasonal temperature *outlooks* in place of actual summer temperatures.
+
+---
+
+## How It Works
+
+The full pipeline is five scripts in [`projects/western-wildfires/`](https://github.com/ooheap/owen-heap-portfolio/tree/main/projects/western-wildfires). Each one caches its output as Parquet.
+
+### 1 — Fire data
+
+Both fire datasets come from NIFC's public ArcGIS feature services, paged 1,000–2,000 records at a time. Perimeter geometry is simplified on the server (about 200 m) because it's only used for state-level area and regional maps.
+
+### 2 — Measuring burned area without double counting
+
+The same fire often appears in several records: different agencies, or a complex plus its member fires. Adding up reported acres overcounts. Instead, each year's outlines are merged into a single footprint, which is then intersected with state boundaries in an equal-area projection:
+
+```python
+footprint = gpd.GeoDataFrame(geometry=[fires_this_year.union_all()], crs=5070)
+by_state = gpd.overlay(states, footprint, how="intersection")
+acres = by_state.geometry.area / 4046.856   # m² → acres
+```
+
+### 3 — Snowpack
+
+Stations come and go over 35 years, so a state's snowpack is the total April 1 snow water equivalent at its long-record stations divided by those stations' own median ("% of normal").
+
+### 4 — Model
+
+Ridge regression on standardized features with one indicator per state, scored by leave-one-year-out cross-validation, with 2026 held out completely.
+
+### 5 — Figures
+
+matplotlib and geopandas, rendered to static images.
