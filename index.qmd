@@ -1,94 +1,113 @@
 ---
-title: ""
+title: "Owen Heap · Data Science Portfolio"
+title-block-banner: false
 page-layout: full
 toc: false
 ---
 
 ```{=html}
-<div class="hero">
-  <div class="hero-eyebrow">Data Scientist</div>
-  <h1>Hi, I'm Owen Heap</h1>
-  <p class="hero-subtitle">
-    I turn messy data into clear insight, specializing in statistical modeling,
-    R programming, and interactive data visualization.
-  </p>
-  <div class="hero-btns">
-    <a href="projects.qmd" class="btn-primary">View Projects</a>
-    <a href="about.qmd" class="btn-outline">About Me</a>
+<style>#title-block-header { display: none; }</style>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow">Data Science · BYU-Idaho</div>
+    <h1>Hi, I'm Owen Heap.</h1>
+    <p class="hero-sub">
+      I'm a data science student who likes questions with real answers in the data.
+      Most of my work is in sports analytics: pitch-level baseball studies,
+      shot charts and predictive models, written up so anyone can follow them.
+    </p>
+    <div class="btn-row">
+      <a href="projects.html" class="btn-solid">View projects</a>
+      <a href="resume.html" class="btn-ghost">Resume</a>
+    </div>
   </div>
+  <img class="hero-photo" src="assets/owenheadshot.png" alt="Portrait of Owen Heap">
+</section>
+
+<div class="section-head">
+  <h2>Latest project</h2>
 </div>
-```
 
-## Featured Projects
+<a class="spotlight" href="posts/pitcher-pulled.html">
+  <img src="assets/pitcher-pulled.jpg" alt="A starting pitcher walking off the mound at night">
+  <div class="spotlight-body">
+    <div class="eyebrow">MLB · Statcast · Scrollytelling · Dec 2026</div>
+    <h3>Should He Still Be Out There?</h3>
+    <p>
+      Every pitch of the 2026 MLB season, used to test whether managers leave
+      their starters in too long. They do, by about three batters, and the
+      delay costs each team runs over a season.
+    </p>
+    <div class="stats">
+      <div class="stat"><b>6.3</b><span>runs lost per team in 2026</span></div>
+      <div class="stat"><b>~3</b><span>batters too late, on average</span></div>
+      <div class="stat"><b>148</b><span>extra bullpen innings to fix it</span></div>
+    </div>
+    <span class="more">Read the case study →</span>
+  </div>
+</a>
 
-```{=html}
+<div class="section-head">
+  <h2>Selected work</h2>
+  <a href="projects.html">All projects →</a>
+</div>
+
 <div class="card-grid">
 
-  <div class="proj-card">
-    <span class="proj-tag">Python · Streamlit · MLB API</span>
-    <h3>MLB Strikeout Predictor</h3>
-    <p>Interactive app that predicts pitcher strikeout totals using K/9, opponent K%, and projected innings. Powered by the live MLB Stats API.</p>
-    <a href="posts/mlb-strikeout-predictor.html">View project →</a>
-  </div>
+  <a class="proj-card" href="posts/western-wildfires.html">
+    <div class="proj-meta">Climate · Forecasting</div>
+    <h3>Can Winter Predict Fire Season?</h3>
+    <p>35 years of Western wildfire data and a real out-of-sample forecast of 2026. Snowpack turns out to say much less about summer than you'd expect.</p>
+    <div class="tags"><span class="tag">Python</span><span class="tag">geopandas</span><span class="tag">scikit-learn</span></div>
+    <span class="proj-link">View project →</span>
+  </a>
 
-<div class="proj-card">
-    <span class="proj-tag">Python · Lets-Plot</span>
-    <h3>Analyzing NFL Home Field Advantage</h3>
-    <p>A data-driven deep dive into 15 years of NFL scoring trends, identifying the 2019 statistical anomaly in home-team performance.</p>
-    <a href="posts/Home_Field_Advantage.html">View project →</a>
-</div>
-
-  <div class="proj-card">
-    <span class="proj-tag">R · ggplot2 · tidyverse · NFL</span>
-    <h3>NFL WR Injury Analysis</h3>
-    <p>Exploratory analysis of whether height and weight predict season-ending injuries among 170 notable NFL receivers — motivated by the Chargers drafting Brennan Thompson at an extreme 5'9", 164 lbs.</p>
-    <a href="posts/nfl-wr-injury-analysis.html">View project →</a>
-  </div>
-
-  <div class="proj-card">
-    <span class="proj-tag">Python · matplotlib · nba_api · NBA</span>
+  <a class="proj-card" href="posts/kings-of-the-court.html">
+    <div class="proj-meta">NBA · Visualization</div>
     <h3>Kings of the Court</h3>
-    <p>219,000 shots from the 2025-26 NBA season, mapped to 12 court zones. An animated matplotlib visualization crowns the most efficient shooter in every area of the floor.</p>
-    <a href="posts/kings-of-the-court.html">View project →</a>
-  </div>
+    <p>219,000 shots from the 2025-26 NBA season split into 12 court zones, with an animated chart that crowns the most efficient shooter in each one.</p>
+    <div class="tags"><span class="tag">Python</span><span class="tag">matplotlib</span><span class="tag">nba_api</span></div>
+    <span class="proj-link">View project →</span>
+  </a>
 
-  <div class="proj-card">
-    <span class="proj-tag">Python · TensorFlow · CNN</span>
-    <h3>Traffic Sign Classifier</h3>
-    <p>A 43-class image classifier that recognizes German traffic signs with 98.01% mini-holdout accuracy.</p>
-    <a href="posts/traffic-sign-classifier.html">View project →</a>
-  </div>
-
-  <div class="proj-card">
-    <span class="proj-tag">Python · XGBoost · Regression</span>
-    <h3>House Price Prediction</h3>
-    <p>An XGBoost model that predicts home prices with engineered property, renovation, and location features.</p>
-    <a href="posts/house-price-prediction.html">View project →</a>
-  </div>
+  <a class="proj-card" href="posts/mlb-strikeout-predictor.html">
+    <div class="proj-meta">MLB · Web app</div>
+    <h3>MLB Strikeout Predictor</h3>
+    <p>A live Streamlit app that projects a starter's strikeouts against any opponent from K/9, opponent K% and expected innings.</p>
+    <div class="tags"><span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">MLB Stats API</span></div>
+    <span class="proj-link">View project →</span>
+  </a>
 
 </div>
-```
 
-## Tools & Skills
+<div class="section-head">
+  <h2>Toolkit</h2>
+</div>
 
-```{=html}
-<div class="skills-strip">
-  <span class="skill-pill">R</span>
-  <span class="skill-pill">Python</span>
-  <span class="skill-pill">ggplot2</span>
-  <span class="skill-pill">tidyverse</span>
-  <span class="skill-pill">Streamlit</span>
-  <span class="skill-pill">pandas</span>
-  <span class="skill-pill">Quarto</span>
-  <span class="skill-pill">SQL</span>
-  <span class="skill-pill">Statistics</span>
-  <span class="skill-pill">Data Visualization</span>
+<div class="skill-groups">
+  <div>
+    <h4>Languages</h4>
+    <div class="skills-strip"><span class="skill-pill">Python</span><span class="skill-pill">R</span><span class="skill-pill">SQL</span></div>
+  </div>
+  <div>
+    <h4>Analysis &amp; modeling</h4>
+    <div class="skills-strip"><span class="skill-pill">pandas</span><span class="skill-pill">tidyverse</span><span class="skill-pill">XGBoost</span><span class="skill-pill">TensorFlow</span><span class="skill-pill">Regression</span><span class="skill-pill">Hypothesis testing</span></div>
+  </div>
+  <div>
+    <h4>Visualization &amp; delivery</h4>
+    <div class="skills-strip"><span class="skill-pill">ggplot2</span><span class="skill-pill">matplotlib</span><span class="skill-pill">Lets-Plot</span><span class="skill-pill">Tableau</span><span class="skill-pill">Streamlit</span><span class="skill-pill">Quarto</span></div>
+  </div>
+</div>
+
+<div class="contact-band">
+  <div>
+    <h3>Let's talk</h3>
+    <p>Open to opportunities in data science and sports analytics.</p>
+  </div>
+  <div class="btn-row">
+    <a class="btn-solid" href="https://www.linkedin.com/in/owen-heap-574a572b6/">LinkedIn</a>
+    <a class="btn-ghost" href="about.html#contact">Contact</a>
+  </div>
 </div>
 ```
-
-::: {.column-page}
-```{r}
-#| echo: false
-#| message: false
-```
-:::

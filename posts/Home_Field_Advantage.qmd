@@ -1,6 +1,12 @@
-Title: "Analyzing NFL Home Field Advantage"
-format: html
-
+---
+title: "Analyzing NFL Home Field Advantage"
+description: "Fifteen seasons of NFL results show a steady home-team edge, and a 2019 season where it nearly disappeared."
+categories: [NFL, Python, Lets-Plot, Sports Analytics]
+date: 2026-05-04
+format:
+  html:
+    code-tools: false
+---
 
 ## Introduction
 

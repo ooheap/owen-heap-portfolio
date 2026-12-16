@@ -3,7 +3,6 @@ title: "MLB Strikeout Predictor"
 description: "An interactive app that predicts pitcher strikeout totals using Statcast data, K/9, Whiff%, and opponent batting tendencies."
 categories: [Baseball, Python, Machine Learning, Streamlit]
 date: 2026-05-05
-image: ../assets/mlb-strikeout-preview.png
 format:
   html:
     toc: false

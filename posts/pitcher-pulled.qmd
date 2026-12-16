@@ -1,0 +1,78 @@
+---
+title: "Should He Still Be Out There?"
+subtitle: "When MLB managers pull their starters"
+description: "A scrolling data story built from every pitch of the 2026 MLB regular season. Managers pull their starters about three batters too late, and it costs each team 6.3 runs a season."
+categories: [MLB, Python, Statcast, Data Storytelling, Sports Analytics]
+date: 2026-12-15
+image: ../assets/pitcher-pulled.jpg
+format:
+  html:
+    toc: true
+    code-tools: false
+---
+
+```{=html}
+<div class="btn-row project-links">
+  <a class="btn-solid" href="https://ooheap.github.io/pitcher-pulled/" target="_blank" rel="noopener">Read the interactive story ↗</a>
+  <a class="btn-ghost" href="https://github.com/ooheap/pitcher-pulled" target="_blank" rel="noopener">Source on GitHub</a>
+</div>
+
+<figure class="cover">
+  <a href="https://ooheap.github.io/pitcher-pulled/" target="_blank" rel="noopener">
+    <img src="../assets/pitcher-pulled.jpg" alt="A starting pitcher walking off the mound at night">
+  </a>
+  <figcaption>The story's opening scene. This image is an AI-generated illustration, not a real game or player.</figcaption>
+</figure>
+```
+
+## The question
+
+Do managers leave their starting pitchers in too long?
+
+The project opens with two October games. In Game 6 of the 2020 World Series, Kevin Cash pulled Blake Snell after 18 batters, one before the Dodgers would see him a third time. In Game 1 of the 2025 NLDS, Rob Thomson left Cristopher Sánchez in for 24 batters, and the 24th hit a two-run double. Both managers were second-guessed and both teams lost. I used every pitch of the 2026 regular season to work out which of them had it right.
+
+The result is a scroll-driven data story. Charts build as you read, and a score bug in the corner tracks the batter count and the running cost.
+
+## Key findings
+
+```{=html}
+<div class="callout-stats">
+  <div><b>82%</b><span>of 2026 starts reached a third trip through the lineup</span></div>
+  <div><b>~3</b><span>batters: how late managers make the call, on average</span></div>
+  <div><b>6.3</b><span>runs per team lost in 2026 by leaving starters in</span></div>
+  <div><b>148</b><span>extra bullpen innings per team to win those runs back</span></div>
+</div>
+```
+
+- **Most starts end during the third time through the order.** The average 2026 start lasted 83 pitches and 21.5 batters. The most common exit came five batters into the third trip.
+- **Managers watch the right signal.** At the same pitch count, a starter on his third trip was about twice as likely to be pulled as one on his second.
+- **They react too slowly.** On the third trip, the starter allows more runs per 100 batters than the reliever who would replace him. Most of the cost comes from batters 19 to 21, and nearly all of it from 19 to 24.
+- **Late batters only look cheap because of survivorship.** Only 28% of starts reached batter 25, and those were the starters who were already dealing. On batters 19 to 21, the ones who went on to face batter 25 were already beating the bullpen. The ones pulled at 22 to 24 were not.
+- **Fixing it isn't free.** Pulling every starter after batter 18 saves about 6.3 runs per team but adds about 148 bullpen innings, roughly two more relievers' full workloads, and those would be the eighth and ninth arms on the staff.
+- **It isn't a one-year fluke.** The same method gives about 11 runs per team in 2024 and 6.7 in 2025.
+
+The verdict: Cash was right, and Thomson waited too long.
+
+## How it was built
+
+**Data.** Every regular-season pitch from 2024 through 2026, pulled from Baseball Savant with `pybaseball`. A team's starter is its first pitcher of the game. Managers come from Retrosheet game logs, which matched the Statcast data on manager and starter in every 2026 game.
+
+**Run values.** Each plate appearance is scored with Statcast's change in run expectancy, adjusted for the quality of the hitter. Each team's replacement-reliever rate is its season average, shrunk toward the league average by 400 batters.
+
+**Filtering.** Starts that ended for non-strategic reasons are left out: blowouts (margin of 6 or more), starts under 50 pitches, starts with a fastball velocity drop of 3 mph or more, and complete games.
+
+**Uncertainty.** Every chart shows 95% intervals. Every figure is a count or an average of what happened; there is no predictive model.
+
+**Presentation.** The story is a static page of HTML, CSS and JavaScript, hosted on GitHub Pages. Its charts read from a data file exported by the analysis code. Colors keep the same meaning throughout: blue for a starter's first two trips, orange for the third trip and the runs it costs, green for the bullpen.
+
+## Limitations
+
+- **Why a pitcher came out.** Statcast doesn't record injuries or a manager's intent.
+- **Who was available.** Each team's typical replacement reliever stands in for whoever was actually rested that night.
+- **Pulling too early.** Batters who never faced the starter can't be measured, so the analysis can only show when managers are late, not when they're early.
+
+## Credits
+
+Player photos of Blake Snell and Cristopher Sánchez are from Wikimedia Commons (Keith Allison, CC BY-SA 2.0; Ryannwiki, CC BY-SA 4.0). The other images in the story are AI-generated illustrations.
+
+The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at [www.retrosheet.org](https://www.retrosheet.org).

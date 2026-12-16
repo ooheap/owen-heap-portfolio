@@ -1,44 +1,51 @@
 ---
-title: "About Me"
+title: "About"
 toc: false
 ---
 
-## Hi, I'm Owen Heap
-
-![](assets/owenheadshot.png){width=200px style="border-radius:50%; float:right; margin-left:2rem;"}
-
-I'm studying data science and have a passion for using data to tell compelling stories. I enjoy exploring data, building models, and creating visualizations that help others understand complex information.
-
----
-
-## Background
-
-- Senior Studying Data Science at Brigham Young University - Idaho
-- I love using data to solve problems and tell a story
-- Currently working on improving my skills in machine learning and data visualization through classes and personal projects
-
----
-
-## Skills
-
 ```{=html}
-<div class="skills-strip">
-  <span class="skill-pill">R</span>
-  <span class="skill-pill">Pandas</span>
-  <span class="skill-pill">ggplot2</span>
-  <span class="skill-pill">tidyverse</span>
-  <span class="skill-pill">Quarto</span>
-  <span class="skill-pill">SQL</span>
-  <span class="skill-pill">Statistics</span>
-  <span class="skill-pill">Data Visualization</span>
-  <span class="skill-pill">Machine Learning</span>
+<style>#title-block-header { display: none; }</style>
+<div class="about-head">
+  <img src="assets/owenheadshot.png" alt="Portrait of Owen Heap">
+  <div>
+    <h1>Owen Heap</h1>
+    <p>Data science student, Brigham Young University–Idaho · Rexburg, ID</p>
+  </div>
 </div>
 ```
 
----
+I'm a senior studying data science at Brigham Young University–Idaho. I like using data to tell a story: finding the question worth asking, building the analysis that answers it, and presenting the result so that people outside the field can follow it.
 
-## Contact
+Most of my personal projects come from sports. Games produce huge amounts of clean, public data, and every fan already has an opinion to test. I've studied when MLB managers pull their starting pitchers, mapped NBA shooting efficiency by court zone, and built a live strikeout predictor. In class I've worked on machine learning, including image classification with neural networks and gradient-boosted regression.
 
-- 📧 [ooheap@gmail.com](mailto:ooheap@gmail.com)
-- 🐙 [github.com/ooheap](https://github.com/ooheap)
-- 💼 [linkedin.com/in/owen-heap](https://www.linkedin.com/in/owen-heap-574a572b6/)
+Right now I'm building on that with more work in machine learning and data visualization.
+
+## What I work with
+
+```{=html}
+<div class="skill-groups">
+  <div>
+    <h4>Languages</h4>
+    <div class="skills-strip"><span class="skill-pill">Python</span><span class="skill-pill">R</span><span class="skill-pill">SQL</span></div>
+  </div>
+  <div>
+    <h4>Analysis &amp; modeling</h4>
+    <div class="skills-strip"><span class="skill-pill">pandas</span><span class="skill-pill">tidyverse</span><span class="skill-pill">Statistics</span><span class="skill-pill">Machine learning</span></div>
+  </div>
+  <div>
+    <h4>Visualization &amp; tools</h4>
+    <div class="skills-strip"><span class="skill-pill">ggplot2</span><span class="skill-pill">matplotlib</span><span class="skill-pill">Tableau</span><span class="skill-pill">Quarto</span><span class="skill-pill">Git</span></div>
+  </div>
+</div>
+```
+
+## Contact {#contact}
+
+```{=html}
+<ul class="contact-list">
+  <li><i class="bi bi-envelope"></i><a href="mailto:ooheap@gmail.com">ooheap@gmail.com</a></li>
+  <li><i class="bi bi-linkedin"></i><a href="https://www.linkedin.com/in/owen-heap-574a572b6/">linkedin.com/in/owen-heap-574a572b6</a></li>
+  <li><i class="bi bi-github"></i><a href="https://github.com/ooheap">github.com/ooheap</a></li>
+  <li><i class="bi bi-file-earmark-text"></i><a href="resume.html">Resume</a></li>
+</ul>
+```
