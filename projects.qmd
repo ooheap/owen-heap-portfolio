@@ -32,6 +32,14 @@ page-layout: full
 
 <div class="card-grid">
 
+  <a class="proj-card" href="posts/shopper-segments.html">
+    <div class="proj-meta">Big data · Dec 2026</div>
+    <h3>Who Actually Shops at the Gas Station?</h3>
+    <p>Six sprints in Databricks: 8 million convenience-store shoppers, 102 engineered features and five customer segments. One in ten shoppers drives 56% of spending, and a third buy gas once and never return.</p>
+    <div class="tags"><span class="tag">PySpark</span><span class="tag">Databricks</span><span class="tag">Clustering</span><span class="tag">Census API</span></div>
+    <span class="proj-link">View project →</span>
+  </a>
+
   <a class="proj-card" href="posts/traffic-sign-classifier.html">
     <div class="proj-meta">Computer vision · Oct 2026</div>
     <h3>Traffic Sign Classifier</h3>

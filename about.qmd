@@ -16,7 +16,7 @@ toc: false
 
 I'm a senior studying data science at Brigham Young University–Idaho. I like questions that matter to someone and can actually be settled with data, and I like owning the whole path: finding and cleaning the data, building and testing the model, and presenting the result so people outside the field can follow it.
 
-My projects cover a wide range of problems. I forecast how bad each Western state's wildfire season would be from snowpack and climate records, then tested the model on 2026 before seeing what happened. I used every pitch of the 2026 MLB season to measure what it costs when managers leave starters in too long. I've trained a convolutional neural network that reads German traffic signs with 98% accuracy on held-out images, and an XGBoost model that prices houses with an R² of 0.92.
+My projects cover a wide range of problems. I forecast how bad each Western state's wildfire season would be from snowpack and climate records, then tested the model on 2026 before seeing what happened. In Databricks, I built a 102-feature profile for each of 8 million convenience-store shoppers and clustered them into segments that showed where the revenue comes from. I used every pitch of the 2026 MLB season to measure what it costs when managers leave starters in too long. I've trained a convolutional neural network that reads German traffic signs with 98% accuracy on held-out images, and an XGBoost model that prices houses with an R² of 0.92.
 
 The habits carry across all of it. I check the data before trusting it, test models on data they haven't seen, and say plainly what the results do and don't show. I work in Python, R and SQL, and I put as much care into the communication as the modeling, from clear charts to interactive data stories.
 
@@ -26,11 +26,11 @@ The habits carry across all of it. I check the data before trusting it, test mod
 <div class="skill-groups">
   <div>
     <h4>Languages</h4>
-    <div class="skills-strip"><span class="skill-pill">Python</span><span class="skill-pill">R</span><span class="skill-pill">SQL</span></div>
+    <div class="skills-strip"><span class="skill-pill">Python</span><span class="skill-pill">R</span><span class="skill-pill">SQL</span><span class="skill-pill">PySpark</span></div>
   </div>
   <div>
     <h4>Analysis &amp; modeling</h4>
-    <div class="skills-strip"><span class="skill-pill">pandas</span><span class="skill-pill">tidyverse</span><span class="skill-pill">scikit-learn</span><span class="skill-pill">XGBoost</span><span class="skill-pill">TensorFlow</span><span class="skill-pill">geopandas</span><span class="skill-pill">Statistics</span><span class="skill-pill">Forecasting</span></div>
+    <div class="skills-strip"><span class="skill-pill">pandas</span><span class="skill-pill">tidyverse</span><span class="skill-pill">scikit-learn</span><span class="skill-pill">Databricks</span><span class="skill-pill">Clustering</span><span class="skill-pill">XGBoost</span><span class="skill-pill">TensorFlow</span><span class="skill-pill">geopandas</span><span class="skill-pill">Statistics</span><span class="skill-pill">Forecasting</span></div>
   </div>
   <div>
     <h4>Visualization &amp; tools</h4>

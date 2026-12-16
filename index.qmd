@@ -81,6 +81,14 @@ toc: false
 
 <div class="card-grid">
 
+  <a class="proj-card" href="posts/shopper-segments.html">
+    <div class="proj-meta">Big data · Customer segmentation</div>
+    <h3>Who Actually Shops at the Gas Station?</h3>
+    <p>Built a 102-feature profile for 8 million convenience-store shoppers in Databricks and clustered them into five segments. One in ten customers drives 56% of all spending.</p>
+    <div class="tags"><span class="tag">PySpark</span><span class="tag">Databricks</span><span class="tag">Clustering</span></div>
+    <span class="proj-link">View project →</span>
+  </a>
+
   <a class="proj-card" href="posts/traffic-sign-classifier.html">
     <div class="proj-meta">Computer vision · Deep learning</div>
     <h3>Traffic Sign Classifier</h3>
@@ -97,13 +105,6 @@ toc: false
     <span class="proj-link">View project →</span>
   </a>
 
-  <a class="proj-card" href="posts/mlb-strikeout-predictor.html">
-    <div class="proj-meta">MLB · Web app</div>
-    <h3>MLB Strikeout Predictor</h3>
-    <p>A live Streamlit app that projects a starter's strikeouts against any opponent from K/9, opponent K% and expected innings.</p>
-    <div class="tags"><span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">MLB Stats API</span></div>
-    <span class="proj-link">View project →</span>
-  </a>
 
 </div>
 
@@ -114,11 +115,11 @@ toc: false
 <div class="skill-groups">
   <div>
     <h4>Languages</h4>
-    <div class="skills-strip"><span class="skill-pill">Python</span><span class="skill-pill">R</span><span class="skill-pill">SQL</span></div>
+    <div class="skills-strip"><span class="skill-pill">Python</span><span class="skill-pill">R</span><span class="skill-pill">SQL</span><span class="skill-pill">PySpark</span></div>
   </div>
   <div>
     <h4>Analysis &amp; modeling</h4>
-    <div class="skills-strip"><span class="skill-pill">pandas</span><span class="skill-pill">tidyverse</span><span class="skill-pill">XGBoost</span><span class="skill-pill">TensorFlow</span><span class="skill-pill">Regression</span><span class="skill-pill">Hypothesis testing</span></div>
+    <div class="skills-strip"><span class="skill-pill">pandas</span><span class="skill-pill">Databricks</span><span class="skill-pill">tidyverse</span><span class="skill-pill">XGBoost</span><span class="skill-pill">TensorFlow</span><span class="skill-pill">Regression</span><span class="skill-pill">Hypothesis testing</span></div>
   </div>
   <div>
     <h4>Visualization &amp; delivery</h4>

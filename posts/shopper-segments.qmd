@@ -1,0 +1,306 @@
+---
+title: "Who Actually Shops at the Gas Station?"
+description: "Segmenting 8 million convenience-store shoppers in Databricks: one in ten customers drives more than half of all spending, and a third of them buy gas once and never come back."
+categories: [PySpark, Databricks, SQL, Clustering, Feature Engineering, Census API]
+date: 2026-12-16
+image: ../assets/shopper-segments.jpg
+format:
+  html:
+    toc: true
+    code-fold: true
+    code-tools: false
+---
+
+## Overview
+
+A regional convenience-store chain sees millions of loyalty-linked customers a year, but a customer list doesn't tell you who matters. Which shoppers carry the business? Which ones could be worth more? And which aren't worth chasing?
+
+Over six sprints in a Big Data Programming course, I built the answer in **Databricks**. I started from raw point-of-sale tables, engineered a 102-feature profile for every identified shopper and clustered them into five segments. I finished with a dashboard of recommendations.
+
+```{=html}
+<div class="callout-stats">
+  <div><b>8.0M</b><span>shoppers profiled</span></div>
+  <div><b>~1,900</b><span>stores across 8 Mountain West states</span></div>
+  <div><b>2 years</b><span>of transactions, Oct 2024 to Sep 2026</span></div>
+  <div><b>102</b><span>features per shopper</span></div>
+</div>
+```
+
+::: {.callout-note}
+## About the data
+The transaction data came from a real retail partner through the course, so this page shows shares, medians and rounded counts only. Store names, chain names and company-level dollar totals are left out on purpose.
+:::
+
+---
+
+## The dashboard
+
+This is a rebuild of the executive summary dashboard I made in Databricks for the final sprint. Every number comes from the full table of 8,013,141 shoppers, not a sample.
+
+```{=html}
+<div class="dash column-page" id="dash">
+
+  <div class="dash-kpis">
+    <div class="kpi"><span class="kpi-label">Shoppers segmented</span><span class="kpi-value">8.0M</span></div>
+    <div class="kpi"><span class="kpi-label">Segments</span><span class="kpi-value">5</span></div>
+    <div class="kpi"><span class="kpi-label">Spend from the top segment</span><span class="kpi-value">56%</span></div>
+    <div class="kpi"><span class="kpi-label">Shoppers who bought once</span><span class="kpi-value">36%</span></div>
+  </div>
+
+  <figure class="dash-panel" aria-labelledby="c1-title">
+    <figcaption>
+      <h3 id="c1-title">10% of shoppers drive 56% of spending</h3>
+      <p>Each segment's share of all shoppers compared with its share of all spending.</p>
+      <div class="dash-legend">
+        <span><i class="sw sw-shop"></i>Share of shoppers</span>
+        <span><i class="sw sw-spend"></i>Share of spending</span>
+      </div>
+    </figcaption>
+    <div class="hbars" id="chart-concentration"></div>
+  </figure>
+
+  <div class="dash-findings">
+
+    <section class="finding">
+      <p class="finding-tag">Finding 1 · Protect the loyal core</p>
+      <h3>The Devoted Regulars are the business</h3>
+      <p>833K shoppers (10.4%) make 59% of all visits and 56% of spending. The typical one comes in 31 times over two years and is active on 634 of 730 days.</p>
+      <p class="finding-alert"><strong>17% of them (about 143K) haven't been seen in over six months.</strong> That group alone accounts for roughly 6% of all spending.</p>
+      <p class="finding-do"><strong>Do:</strong> auto-enroll regulars into a top loyalty tier, and flag any regular who goes quiet for 30 to 60 days for a win-back offer before they're gone.</p>
+    </section>
+
+    <section class="finding">
+      <p class="finding-tag">Finding 2 · Fix one-and-done</p>
+      <h3>Two in three one-time fuel stoppers never return</h3>
+      <p>The biggest segment, 2.9M shoppers (36%), bought fuel once for a median of $50. Only a third ever came back.</p>
+      <div class="hbars hbars--compact" id="chart-churn" aria-label="Visits by one-time fuel stoppers"></div>
+      <p class="finding-do"><strong>Do:</strong> put a second-visit offer on the pump screen and receipt. If one in five of the 1.9M who never returned came back once at the $39 median ticket, that's about 380K extra visits.</p>
+    </section>
+
+  </div>
+
+  <figure class="dash-panel" aria-labelledby="c3-title">
+    <figcaption>
+      <h3 id="c3-title">The growth middle already buys like the loyal core. They just come less often.</h3>
+      <p>Recurring Fuel-and-Store shoppers (27% of shoppers, 24% of spending) compared with the Devoted Regulars. Each panel has its own scale.</p>
+      <div class="dash-legend">
+        <span><i class="sw sw-spend"></i>Devoted Regulars</span>
+        <span><i class="sw sw-alt"></i>Recurring Fuel-and-Store</span>
+      </div>
+    </figcaption>
+    <div class="mini-grid" id="chart-gap"></div>
+    <p class="panel-note">Same ticket size ($24 vs. $25), a fifth of the trips. <strong>Do:</strong> visit-frequency rewards (fuel discounts after a set number of visits) rather than bigger-basket promotions.</p>
+  </figure>
+
+  <div class="dash-two">
+    <figure class="dash-panel" aria-labelledby="c4-title">
+      <figcaption>
+        <h3 id="c4-title">Fuel is the front door</h3>
+        <p>Median share of each shopper's spending that goes to fuel.</p>
+      </figcaption>
+      <div class="hbars hbars--compact" id="chart-fuel"></div>
+      <p class="panel-note">Three of five segments buy almost nothing but gas, and even the loyal core spends 65% on fuel. Growth comes from getting people inside the store.</p>
+    </figure>
+
+    <figure class="dash-panel" aria-labelledby="c5-title">
+      <figcaption>
+        <h3 id="c5-title">Where retention money pays off</h3>
+        <p>Share of all spending by segment, highest first.</p>
+      </figcaption>
+      <div class="hbars hbars--compact" id="chart-rank"></div>
+      <p class="panel-note">Budget-ZIP One-Offs are 6.8% of shoppers but only 2.6% of spending, in the lowest-income ZIPs ($49K median). Lowest priority for retention spending.</p>
+    </figure>
+  </div>
+
+  <div class="dash-table-wrap">
+    <h3>The five segments</h3>
+    <table class="dash-table">
+      <thead>
+        <tr><th>Segment</th><th>Shoppers</th><th>Share of shoppers</th><th>Share of spending</th><th>Median trips</th><th>Median 2-yr spend</th><th>Median fuel share</th><th>ZIP income</th><th>Priority</th></tr>
+      </thead>
+      <tbody id="seg-table"></tbody>
+    </table>
+    <p class="panel-note">Medians are per shopper over the two-year window. ZIP income is the ACS median household income of the shopper's main store's ZIP code.</p>
+  </div>
+
+  <div class="dash-tip" id="dash-tip" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+(function () {
+  // Segment summary from the Sprint 6 executive-summary table (full 8,013,141-shopper population).
+  const SEG = [
+    { id: 1, name: "Devoted Multi-Trip Regulars",       shoppers: 0.833, pShop: 10.4, pSpend: 55.7, pTxn: 59.0, trips: 31, spend: 766, ticket: 24, days: 634, fuel: 65,  inc: 75, prio: "Protect" },
+    { id: 3, name: "Recurring Fuel-and-Store",          shoppers: 2.147, pShop: 26.8, pSpend: 24.4, pTxn: 25.4, trips: 6,  spend: 142, ticket: 25, days: 343, fuel: 77,  inc: 84, prio: "Grow visits" },
+    { id: 0, name: "Affluent-ZIP One-Time Fuel Stops",  shoppers: 2.886, pShop: 36.0, pSpend: 10.4, pTxn: 6.7,  trips: 1,  spend: 50,  ticket: 39, days: 1,   fuel: 100, inc: 83, prio: "Win a 2nd visit" },
+    { id: 4, name: "Working-ZIP Occasional Fuel Stops", shoppers: 1.604, pShop: 20.0, pSpend: 7.0,  pTxn: 6.5,  trips: 2,  spend: 49,  ticket: 27, days: 1,   fuel: 100, inc: 60, prio: "Fuel offers" },
+    { id: 2, name: "Budget-ZIP One-Offs",               shoppers: 0.542, pShop: 6.8,  pSpend: 2.6,  pTxn: 2.4,  trips: 2,  spend: 50,  ticket: 29, days: 1,   fuel: 100, inc: 49, prio: "Low" }
+  ];
+  const CHURN = [
+    { k: "1 visit (never returned)", v: 66.4, hi: true },
+    { k: "2 visits", v: 20.6 },
+    { k: "3 to 5 visits", v: 10.5 },
+    { k: "6+ visits", v: 2.5 }
+  ];
+  const core = SEG[0], mid = SEG[1];
+  const GAP = [
+    { k: "Median trips",          a: core.trips,  b: mid.trips,  fmt: v => v },
+    { k: "Median active days",    a: core.days,   b: mid.days,   fmt: v => v },
+    { k: "Median 2-yr spend",     a: core.spend,  b: mid.spend,  fmt: v => "$" + v },
+    { k: "Median ticket",         a: core.ticket, b: mid.ticket, fmt: v => "$" + v }
+  ];
+
+  const tip = document.getElementById("dash-tip");
+  const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
+
+  function bar(cls, pct, max, label, tipText) {
+    const track = el("div", "hb-track");
+    const b = el("div", "hb-bar " + cls);
+    b.style.width = "calc((100% - 3.6rem) * " + Math.max(0.006, pct / max).toFixed(4) + ")";
+    b.tabIndex = 0;
+    b.dataset.tip = tipText;
+    track.appendChild(b);
+    track.appendChild(el("span", "hb-val", label));
+    return track;
+  }
+
+  // Chart 1: share of shoppers vs share of spend
+  const c1 = document.getElementById("chart-concentration");
+  SEG.forEach(s => {
+    const row = el("div", "hb-row hb-row--pair");
+    row.appendChild(el("div", "hb-name", s.name));
+    const pair = el("div", "hb-pair");
+    pair.appendChild(bar("is-shop", s.pShop, 60, s.pShop.toFixed(1) + "%", `${s.name}: ${s.pShop}% of shoppers (${s.shoppers.toFixed(2)}M)`));
+    pair.appendChild(bar("is-spend", s.pSpend, 60, s.pSpend.toFixed(1) + "%", `${s.name}: ${s.pSpend}% of spending, ${s.pTxn}% of visits`));
+    row.appendChild(pair);
+    c1.appendChild(row);
+  });
+
+  // Chart 2: one-time fuel stoppers by number of visits
+  const c2 = document.getElementById("chart-churn");
+  CHURN.forEach(d => {
+    const row = el("div", "hb-row");
+    row.appendChild(el("div", "hb-name", d.k));
+    row.appendChild(bar(d.hi ? "is-alt" : "is-shop", d.v, 70, d.v.toFixed(1) + "%", `${d.k}: ${d.v}% of the 2.9M one-time fuel stoppers`));
+    c2.appendChild(row);
+  });
+
+  // Chart 3: loyal core vs growth middle, small multiples
+  const c3 = document.getElementById("chart-gap");
+  GAP.forEach(g => {
+    const m = el("div", "mini");
+    m.appendChild(el("div", "mini-title", g.k));
+    const max = Math.max(g.a, g.b) * 1.05;
+    [["Devoted Regulars", g.a, "is-spend"], ["Recurring Fuel-and-Store", g.b, "is-alt"]].forEach(([n, v, cls]) => {
+      const row = el("div", "hb-row hb-row--mini");
+      row.appendChild(el("div", "hb-name", n));
+      row.appendChild(bar(cls, v, max, String(g.fmt(v)), `${n}: ${g.k.toLowerCase()} ${g.fmt(v)}`));
+      m.appendChild(row);
+    });
+    c3.appendChild(m);
+  });
+
+  // Chart 4: median fuel share
+  const c4 = document.getElementById("chart-fuel");
+  SEG.forEach(s => {
+    const row = el("div", "hb-row");
+    row.appendChild(el("div", "hb-name", s.name));
+    row.appendChild(bar("is-spend", s.fuel, 100, s.fuel + "%", `${s.name}: median ${s.fuel}% of spending on fuel`));
+    c4.appendChild(row);
+  });
+
+  // Chart 5: share of spend ranking, lowest-priority segment highlighted
+  const c5 = document.getElementById("chart-rank");
+  [...SEG].sort((a, b) => b.pSpend - a.pSpend).forEach(s => {
+    const row = el("div", "hb-row");
+    row.appendChild(el("div", "hb-name", s.name));
+    row.appendChild(bar(s.id === 2 ? "is-alt" : "is-spend", s.pSpend, 60, s.pSpend.toFixed(1) + "%", `${s.name}: ${s.pSpend}% of spending, ${s.shoppers.toFixed(2)}M shoppers, $${s.inc}K median ZIP income`));
+    c5.appendChild(row);
+  });
+
+  // Table view
+  const tb = document.getElementById("seg-table");
+  SEG.forEach(s => {
+    const tr = el("tr");
+    [s.name, s.shoppers.toFixed(2) + "M", s.pShop.toFixed(1) + "%", s.pSpend.toFixed(1) + "%", s.trips, "$" + s.spend, s.fuel + "%", "$" + s.inc + "K", s.prio]
+      .forEach((v, i) => tr.appendChild(el(i === 0 ? "th" : "td", null, String(v))));
+    tb.appendChild(tr);
+  });
+
+  // Hover / focus tooltip
+  const root = document.getElementById("dash");
+  function show(e) {
+    const t = e.target.closest("[data-tip]");
+    if (!t) return;
+    tip.textContent = t.dataset.tip;
+    const r = t.getBoundingClientRect(), rr = root.getBoundingClientRect();
+    tip.style.left = Math.min(r.left - rr.left + r.width / 2, rr.width - 140) + "px";
+    tip.style.top = (r.top - rr.top - 8) + "px";
+    tip.classList.add("on");
+  }
+  function hide(e) { if (e.target.closest && e.target.closest("[data-tip]")) tip.classList.remove("on"); }
+  root.addEventListener("mouseover", show);
+  root.addEventListener("focusin", show);
+  root.addEventListener("mouseout", hide);
+  root.addEventListener("focusout", hide);
+})();
+</script>
+```
+
+---
+
+## How I got there
+
+The project ran as six sprints. Each one added a layer, and the early ones were mostly about learning to move data around in Spark without breaking anything.
+
+::: {.sprint-timeline}
+**Sprints 1 to 3 · Spark basics, then one usable table.**
+I learned PySpark on a public foot-traffic dataset, then turned to the store data. It came as eight raw tables (payments alone had 69 million rows) that had to be joined at the right grain. I built one denormalized table and my first five store-level features, such as average ticket, fuel revenue share and how many transactions were linked to a known shopper.
+
+**Sprint 4 · Census data, and where it actually helps.**
+I pulled 16 neighborhood variables from the Census Bureau's American Community Survey API by ZIP code and tested them against store and shopper behavior. The lesson shaped the final model (below).
+
+**Sprint 5 · Behavior features.**
+I engineered 17 features that describe *how* each person shops: when (afternoon and weekend share of spend), what (fuel share, premium-fuel share, tobacco and alcohol share), how they pay (debit vs. credit) and whether their spending is speeding up or slowing down (last 30 days vs. lifetime pace).
+
+**Sprint 6 · Scale it up and segment.**
+I rebuilt the whole pipeline on the full two-year, eight-state dataset: one row per shopper, 8,013,141 rows by 102 columns, saved to Unity Catalog. Then I clustered with MiniBatchKMeans into five segments, named each one from its profile and turned the results into the dashboard above.
+:::
+
+### Census data works for stores, not for people
+
+In Sprint 4 the Census variables looked promising at first. Across stores, those in higher-poverty ZIP codes ring up noticeably smaller tickets. When I looked at individual shoppers, the relationship almost disappeared.
+
+```{=html}
+<div class="callout-stats">
+  <div><b>r = −0.29</b><span>poverty rate vs. average ticket, across 186 stores</span></div>
+  <div><b>r = −0.06</b><span>the same pair, across 3.3M individual shoppers</span></div>
+</div>
+```
+
+Neighborhood demographics describe the *store's* market well, but most shoppers visit once or twice, so the neighborhood says little about any one person. Census features went into the final table as context about each shopper's main store, and the behavior features from Sprint 5 carried the individual signal.
+
+### The behavior that separated the segments
+
+Of the 17 Sprint 5 features, the clearest split was **time of day**. The most loyal customers put a median of about 32% of their spending into the noon-to-5pm window. For the fuel-stop segments it's 11% to 16%. Regulars are part of someone's daily routine (a lunch run or an afternoon drink), while fuel stoppers come whenever the tank is low.
+
+---
+
+## The engineering that mattered
+
+Most of the six sprints went into getting the data right. Three problems are worth calling out:
+
+- **Joins that quietly multiply rows.** A single transaction could have several payment rows. Joining shoppers to transactions directly would have double-counted spend, so I collapsed the shopper link to one row per transaction before every join.
+- **Totals that didn't exist.** The two-year payments table had no transaction-level amounts or tax, so I rebuilt every per-transaction total (spend, taxable base and tax) from the line items. Tax rates were stored as percentages and needed converting.
+- **Speed at 8 million rows.** Features like "most common payment type" normally take one pass over the data per column. I stacked them into one long table so all of them come out of a single pass.
+
+## Tools
+
+**Databricks** (serverless, Unity Catalog) · **PySpark** and **Spark SQL** · **Census ACS API** · **scikit-learn** (MiniBatchKMeans) · **pandas**, **matplotlib** and **seaborn** for the in-notebook charts.
+
+## What I'd do next
+
+- **Check that the segments hold up.** Re-fit on a different time window and confirm shoppers land in the same segments.
+- **Predict who's slipping.** Train a model on the loyal core to flag who's likely to go quiet in the next 60 days, rather than waiting six months.
+- **Test the offers.** The recommendations above are hypotheses. A small A/B test on the second-visit offer would show what it's actually worth.
+- **Widen the view.** Only about a quarter of transactions are linked to a known shopper, so these segments describe loyalty-program members, not every customer.
