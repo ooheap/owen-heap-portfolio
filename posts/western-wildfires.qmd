@@ -12,6 +12,11 @@ format:
 
 ## Overview
 
+::: {.callout-tip}
+## There's an interactive version
+This page is the methods write-up. For the story version, where you make your own call on 2026 before the forecast is revealed, [open the interactive story](../stories/wildfire/index.html).
+:::
+
 Every spring, the same question comes up across the West: *the snowpack is low, so is this going to be a bad fire year?* It sounds reasonable. Less snow means drier forests earlier in the summer.
 
 I wanted to test that idea with data. I combined:
